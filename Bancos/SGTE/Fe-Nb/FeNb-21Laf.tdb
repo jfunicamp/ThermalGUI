@@ -1,0 +1,193 @@
+$ Copy of FeNb-21Laf.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 50 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Fe-Nb from P. Lafaye et al. 2021.
+$
+$ P. Lafaye, C. Toffolon-Masclet, J.-C. Crivello, J.-M. Joubert,
+$ J. Nucl. Mater., 544, 152692(2021).
+$
+$ Dataset created 2020.10.11 by Bengt Hallstedt.
+$
+$ Modified from 16Jac/13Khv1 by 20Tof. Using a 3-sl model for C14-Laves.
+$ Further modified by 21Laf.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT FE   BCC_A2                     55.847     4489.0     27.2797 ! 
+ ELEMENT NB   BCC_A2                     92.9064    5220.0     36.27   ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : FE,NB : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : FE%,NB : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : FE%,NB% : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : FE,NB : VA : !
+$
+$ Prototype MgZn2 (hP12, P6_3/mmc)
+$
+ PHASE C14_LAVES % 3 4 2 6 !
+ CONSTITUENT C14_LAVES : FE,NB : FE,NB : FE,NB : !
+$
+$ Prototype Fe7W6 (hR13, R-3m)
+$
+ PHASE MU_D85 % 4 1 4 2 6 !
+ CONSTITUENT MU_D85 : FE%,NB : NB : FE,NB% : FE%,NB : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Fe
+$
+$ ORTHORHOMBIC_A20 and TETRAGONAL_U added im unary 4.1
+$
+ PARAMETER  G(BCC_A2,FE:VA) 298.15                  +GHSERFE; 6000.00                    N 91Din !
+ PARAMETER  TC(BCC_A2,FE:VA) 298.15                  1043.00; 6000.00                    N 91Din !
+ PARAMETER  BM(BCC_A2,FE:VA) 298.15                     2.22; 6000.00                    N 91Din !
+ PARAMETER  G(FCC_A1,FE:VA) 298.15                  +GFCCFE; 6000.00                     N 91Din !
+ PARAMETER  TC(FCC_A1,FE:VA) 298.15                  -201.00; 6000.00                    N 91Din !
+ PARAMETER  BM(FCC_A1,FE:VA) 298.15                    -2.10; 6000.00                    N 91Din !
+ PARAMETER  G(HCP_A3,FE:VA) 298.15                  +GHCPFE; 6000.00                     N 91Din !
+$PAR  G(CBCC_A12,FE:VA) 298.15                +GHSERFE+4745; 6000.00               N 91Din !
+$PAR  G(CUB_A13,FE:VA) 298.15                 +GHSERFE+3745; 6000.00               N 91Din !
+$PAR  G(ORTHORHOMBIC_A20,FE) 298.15           +GHSERFE+5000; 6000.00               N 99SGUN !
+$PAR  G(TETRAGONAL_U,FE) 298.15               +GHSERFE+5000; 6000.00               N 99SGUN !
+ PARAMETER  G(LIQUID,FE) 298.15                     +GLIQFE; 6000.00                     N 91Din !
+$
+ PARAMETER  G(C14_LAVES,FE:FE:FE) 298.15            +12*GHSERFE+148839.37; 6000.00       N 21Laf !
+$
+ FUNCTION GHSERFE   298.15  +1225.7+124.134*T-23.5143*T*LN(T)
+       -0.00439752*T**2-5.8927E-08*T**3+77359*T**(-1);
+      1811.00  Y  -25383.581+299.31255*T-46*T*LN(T)+2.29603E+31*T**(-9);
+      6000.00  N !
+ FUNCTION GFCCFE    298.15  -1462.4+8.282*T-1.15*T*LN(T)
+       +6.4E-04*T**2+GHSERFE;
+      1811.00  Y  -1713.815+0.940009*T+GHSERFE+4.9251E+30*T**(-9);
+      6000.00  N !
+ FUNCTION GHCPFE    298.15  -3705.78+12.591*T-1.15*T*LN(T)
+       +6.4E-04*T**2+GHSERFE;
+      1811.00  Y  -3957.195+5.249009*T+GHSERFE+4.9251E+30*T**(-9);
+      6000.00  N !
+ FUNCTION GLIQFE    298.15  +12040.17-6.55843*T+GHSERFE-3.67516E-21*T**7;
+      1811.00  Y  -10838.83+291.302*T-46*T*LN(T);
+      6000.00  N !
+$ ------------------------------------------------------------------------------
+$ Nb
+$
+ PARAMETER  G(BCC_A2,NB:VA) 298.15                  +GHSERNB; 6000.00                    N 91Din !
+ PARAMETER  G(FCC_A1,NB:VA) 298.15                  +GHSERNB+13500+1.7*T; 6000.00        N 91Din !
+ PARAMETER  G(HCP_A3,NB:VA) 298.15                  +GHSERNB+10000+2.4*T; 6000.00        N 91Din !
+$PAR  G(CBCC_A12,NB:VA;0) 298.15              +GHSERNB+17600; 6000.00              N 06Slu !
+$PAR  G(CUB_A13,NB:VA) 298.15                 +GHSERNB+22000; 6000.00              N 06Slu !
+ PARAMETER  G(LIQUID,NB) 298.15                     +GLIQNB; 6000.00                     N 91Din !
+$
+ PARAMETER  G(C14_LAVES,NB:NB:NB) 298.15            +12*GHSERNB+188612; 6000.00          N 19Laf !
+ PARAMETER  G(MU_D85,NB:NB:NB:NB) 298.15            +13*GHSERNB+221890; 6000.00          N 21Laf ! 
+$
+ FUNCTION GHSERNB   298.15  -8519.353+142.045475*T-26.4711*T*LN(T)
+       +2.03475E-04*T**2-3.5012E-07*T**3+93399*T**(-1);
+      2750.00  Y  -37669.3+271.720843*T-41.77*T*LN(T)+1.528238E+32*T**(-9);
+      6000.00  N !
+ FUNCTION GLIQNB    298.15  +29781.555-10.816418*T+GHSERNB-3.06098E-23*T**7;
+      2750.00  Y  -7499.398+260.756148*T-41.77*T*LN(T);
+      6000.00  N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ P. Lafaye, C. Toffolon-Masclet, J.-C. Crivello, J.-M. Joubert,
+$ J. Nucl. Mater., 544, 152692(2021).
+$
+$ Checked against author's tdb. Checked at 6000 K.
+$
+$ Modified from 16Jac/13Khv1 by 20Tof. Using a 3-sl model for C14-Laves.
+$ Further modified by 21Laf.
+$
+ PARAMETER  L(LIQUID,FE,NB;0) 298.15                -74858+99.7*T-10*T*LN(T); 6000.00    N 20Tof !
+ PARAMETER  L(LIQUID,FE,NB;1) 298.15                +17624-10.805*T; 6000.00             N 13Khv1 !
+$
+ PARAMETER  L(FCC_A1,FE,NB:VA;0) 298.15             -9123; 6000.00                       N 20Tof !
+$
+ PARAMETER  L(BCC_A2,FE,NB:VA;0) 298.15             -13127+11.8*T; 6000.00               N 20Tof !
+ PARAMETER  L(BCC_A2,FE,NB:VA;1) 298.15             +6812-7.26*T; 6000.00                N 20Tof !
+$
+ PARAMETER  G(C14_LAVES,FE:FE:NB) 298.15            +6*GHSERFE+6*GHSERNB
+             +492692; 6000.00                                                N 20Tof !
+ PARAMETER  G(C14_LAVES,FE:NB:FE) 298.15            +10*GHSERFE+2*GHSERNB
+             +209136; 6000.00                                                N 20Tof !
+ PARAMETER  G(C14_LAVES,FE:NB:NB) 298.15            +4*GHSERFE+8*GHSERNB
+             +682920; 6000.00                                                N 20Tof !
+ PARAMETER  G(C14_LAVES,NB:FE:FE) 298.15            +8*GHSERFE+4*GHSERNB
+             -237991+38.8*T; 6000.00                                         N 20Tof !
+ PARAMETER  G(C14_LAVES,NB:FE:NB) 298.15            +2*GHSERFE+10*GHSERNB
+             +120679; 6000.00                                                N 20Tof !
+ PARAMETER  G(C14_LAVES,NB:NB:FE) 298.15            +6*GHSERFE+6*GHSERNB
+             -63529; 6000.00                                                 N 20Tof !
+ PARAMETER  L(C14_LAVES,FE,NB:FE:FE;0) 298.15       -175475.25+38.2965*T; 6000.00        N 21Laf !
+ PARAMETER  L(C14_LAVES,NB:FE,NB:FE,NB;0) 298.15    -85624; 6000.00                      N 21Laf !
+$
+ PARAMETER  G(MU_D85,FE:NB:FE:FE) 298.15            +9*GHSERFE+4*GHSERNB
+             -90419; 6000.00                                                 N 21Laf !
+ PARAMETER  G(MU_D85,FE:NB:FE:NB) 298.15            +3*GHSERFE+10*GHSERNB
+             +431760; 6000.00                                                N 21Laf !
+ PARAMETER  G(MU_D85,FE:NB:NB:FE) 298.15            +7*GHSERFE+6*GHSERNB
+             -260187+51.5*T; 6000.00                                         N 21Laf !
+ PARAMETER  G(MU_D85,FE:NB:NB:NB) 298.15            +GHSERFE+12*GHSERNB+179830; 6000.00  N 21Laf !
+ PARAMETER  G(MU_D85,NB:NB:FE:FE) 298.15            +8*GHSERFE+5*GHSERNB-24646; 6000.00  N 21Laf !
+ PARAMETER  G(MU_D85,NB:NB:FE:NB) 298.15            +2*GHSERFE+11*GHSERNB
+             +507244; 6000.00                                                N 21Laf !
+ PARAMETER  G(MU_D85,NB:NB:NB:FE) 298.15            +6*GHSERFE+7*GHSERNB
+             -122654; 6000.00                                                N 21Laf !
+$
+$ Metastable
+$
+ PARAMETER  L(HCP_A3,FE,NB:VA;0) 298.15             +25000; 6000.00                      N 21Laf !
+ PARAMETER  L(HCP_A3,FE,NB:VA;1) 298.15             -90000; 6000.00                      N 21Laf !
+$ ------------------------------------------------------------------------------
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  99SGUN 'SGTE unary database V.4.1, 1999.'
+  06Slu  'M.H.F. Sluiter, Calphad, 30, 357-44(2006); Nb'
+  13Khv1 'A.V. Khvan, B. Hallstedt,
+          Calphad, 40, 10-15(2013); Fe-Nb, Fe-Nb-C, Fe-Nb-N'
+  19Laf  'P. Lafaye, C. Toffolon-Masclet, J.-C. Crivello, J.-M. Joubert,
+          Calphad, 64, 43-54(2019); Cr-Nb-Zr'
+  20Tof  'C. Toffolon-Masclet, L. Martinelli, C. Desgranges, P. Lafaye,
+          J.-C. Brachet, F. Legendre, J.-C. Crivello, J.-M. Joubert,
+          D. Monceau, An ASTM journal (conf. proc.), in print, 2020; Fe-Nb'
+  21Laf  'P. Lafaye, C. Toffolon-Masclet, J.-C. Crivello, J.-M. Joubert,
+          J. Nucl. Mater., 544, 152692(2021); Cr-Fe, Cr-Nb, Fe-Nb, Cr-Fe-Nb,
+          Cr-Fe-Zr'
+!

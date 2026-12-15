@@ -1,0 +1,37 @@
+﻿Para estes arquivos, selecione pycalphad na calculadora de equilíbrio.
+O OpenCalphad emitiu avisos de leitura de parâmetros ou falhou no teste a 1200 K.
+
+AlCo-16Liu-old.tdb
+AlCo-16Liu.tdb
+AlCr-98Sau-LB.tdb
+AlFe-09Sun-no-option-F.tdb
+AlFe-09Sun.tdb
+AlFe-21Mur.tdb
+AlMn-12Dju.tdb
+AlMn-18Zhe-mod.tdb
+AlMn-18Zhe.tdb
+AlMo-16Pen.tdb
+AlNb-08Zhu.tdb
+AlNb-09Wit.tdb
+AlNb-23Fio.tdb
+AlNb-98Sau.tdb
+CoCr-16Li.tdb
+CoCr-19Wan.tdb
+CoTa-14Shi.tdb
+CoTa-19Wan.tdb
+CoTa-19Zho.tdb
+CoZr-09Liu.tdb
+CrNi-06Hal.tdb
+CrNi-16Tan.tdb
+CrNi-92Lee-LB.tdb
+FeMn-23Wal-3g.tdb
+FeMn-89Hua-modified.tdb
+FeNi-03Dup-LB.tdb
+FeNi-03Dup-mod.tdb
+FeNi-10Cac.tdb
+FeTi-09Key.tdb
+MnTi-23Wal-3g.tdb
+NiTi-09Key.tdb
+NiTi-14Hu.tdb
+NiZr-07Wan.tdb
+NiZr-20Jan.tdb

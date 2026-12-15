@@ -1,0 +1,253 @@
+$ pcgui: linear DIS_SIGMA reference expanded in 32 five-sublattice endmembers.
+$ Copy of NiV-19Noo-full.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 102 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Ni-V from M. Noori and B. Hallstedt 2019.
+$
+$ M. Noori, B. Hallstedt, Calphad, 65, 273-81(2019).
+$
+$ Dataset created 2018.11.13 by Bengt Hallstedt.
+$ 2020.12.07: Modified for use with GES6.
+$
+$ This dataset contains a 5-SL add-on model for sigma and solubility ranges for
+$ all intermetallic phases.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT NI   FCC_A1                     58.69      4787.0     29.7955 ! 
+ ELEMENT V    BCC_A2                     50.9415    4507.0     30.89   ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : NI,V : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : NI%,V : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : NI,V% : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : NI,V : VA : !
+$
+$ Prototype Pt8Ti (tI18, I4/mmm, 139)
+$
+ PHASE NI8V % 3 8 8 2 !
+ CONSTITUENT NI8V : NI%,V : NI%,V : NI,V% : !
+$
+$ Prototype Al3Ti (tI8, I4/mmm)
+$
+ PHASE NI3V_D022 % 2 3 1 !
+ CONSTITUENT NI3V_D022 : NI%,V : NI,V% : !
+$
+$ Prototype MoPt2 (oI6, Immm)
+$
+ PHASE NI2V % 2 2 1 !
+ CONSTITUENT NI2V : NI%,V : NI,V% : !
+$
+$ Sigma disordered contribution
+$
+
+
+$
+$ Prototype CrFe (tP30, P4_2/mnm), ordering contribution
+$
+ PHASE SIGMA_D8B % 5 2 4 8 8 8 !
+ CONSTITUENT SIGMA_D8B : NI,V : NI,V : NI,V : NI,V : NI,V : !
+$
+$ Prototype Cr3Si (cP8, Pm-3n)
+$
+ PHASE NIV3_A15 % 2 1 3 !
+ CONSTITUENT NIV3_A15 : NI%,V : NI,V% : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Ni
+$
+$ FCC_A1 and LIQUID modified in unary 5.0 (slight change in upper T interval)
+$ BCT_A5 added in unary 5.0
+$
+ PARAMETER  G(FCC_A1,NI:VA) 298.15                  +GHSERNI;                3000 N 91Din !
+ PARAMETER  TC(FCC_A1,NI:VA) 298.15                   633.00;                3000 N 91Din !
+ PARAMETER  BM(FCC_A1,NI:VA) 298.15                     0.52;                3000 N 91Din !
+ PARAMETER  G(BCC_A2,NI:VA) 298.15                  +GHSERNI
+             +8715.084-3.556*T;                                  3000 N 91Din !
+ PARAMETER  TC(BCC_A2,NI:VA) 298.15                   575.00;                3000 N 91Din !
+ PARAMETER  BM(BCC_A2,NI:VA) 298.15                     0.85;                3000 N 91Din !
+ PARAMETER  G(HCP_A3,NI:VA) 298.15                  +GHSERNI+1046+1.255*T;   3000 N 91Din !
+ PARAMETER  TC(HCP_A3,NI:VA) 298.15                   633.00;                3000 N 91Din !
+ PARAMETER  BM(HCP_A3,NI:VA) 298.15                     0.52;                3000 N 91Din !
+$PAR  G(BCT_A5,NI) 298.15                     +GHSERNI+10023-4.556*T;  3000 N 99Gho !
+$PAR  G(CBCC_A12,NI:VA) 298.15                +GHSERNI+3556;           3000 N 91Din !
+$PAR  G(CUB_A13,NI:VA) 298.15                 +GHSERNI+2092;           3000 N 91Din !
+ PARAMETER  G(LIQUID,NI) 298.15                     +GLIQNI;                 3000 N 91Din !
+$
+ PARAMETER  G(NI8V,NI:NI:NI) 298.15                 +18*GHSERNI+90000; 6000.00           N 19Noo !
+ PARAMETER  G(NI3V_D022,NI:NI) 298.15               +4*GHSERNI+20000; 6000.00            N 19Noo !
+ PARAMETER  G(NI2V,NI:NI) 298.15                    +3*GHSERNI+15000; 6000.00            N 19Noo !
+
+ PARAMETER  G(SIGMA_D8B,NI:NI:NI:NI:NI) 298.15      +30*GHSERNI+0*GHSERVV+495000; 6000.00                     N 19Noo !
+ PARAMETER  G(NIV3_A15,NI:NI) 298.15                +4*GHSERNI+50800; 6000.00            N 19Noo !
+$
+ FUNCTION GHSERNI   298.15  -5179.159+117.854*T-22.096*T*LN(T)-0.0048407*T**2;
+      1728.00  Y  -27840.62+279.134977*T-43.1*T*LN(T)+1.12754E+31*T**(-9);
+      3000.00  N !
+ FUNCTION GLIQNI    298.15  +16414.686-9.397*T+GHSERNI-3.82318E-21*T**7;
+      1728.00  Y  -9549.817+268.597977*T-43.1*T*LN(T);
+      3000.00  N !
+ FUNCTION GBCCNI    298.15  +GHSERNI+8715.084-3.556*T;                 3000 N !
+$ ------------------------------------------------------------------------------
+$ V
+$
+ PARAMETER  G(BCC_A2,V:VA) 298.15                   +GHSERVV;                4000 N 91Din !
+ PARAMETER  G(FCC_A1,V:VA) 298.15                   +GHSERVV+7500+1.7*T;     4000 N 91Din !
+ PARAMETER  G(HCP_A3,V:VA) 298.15                   +GHSERVV+4000+2.4*T;     4000 N 91Din !
+$PAR  G(CBCC_A12,V:VA) 298.15                 +GHSERVV+9000;           4000 N 91Din !
+$PAR  G(CUB_A13,V:VA) 298.15                  +GHSERVV+10000;          4000 N 91Din !
+ PARAMETER  G(LIQUID,V) 298.15                      +GLIQVV;                 4000 N 91Din !
+$
+ PARAMETER  G(NI8V,V:V:V) 298.15                    +18*GHSERVV+431813; 6000.00          N 19Noo !
+ PARAMETER  G(NI3V_D022,V:V) 298.15                 +4*GHSERVV+94044; 6000.00            N 19Noo !
+ PARAMETER  G(NI2V,V:V) 298.15                      +3*GHSERVV+70794; 6000.00            N 19Noo !
+
+ PARAMETER  G(SIGMA_D8B,V:V:V:V:V) 298.15           +0*GHSERNI+30*GHSERVV+147000; 6000.00                     N 19Noo !
+ PARAMETER  G(NIV3_A15,V:V) 298.15                  +4*GHSERVV+19600; 6000.00            N 19Noo !
+$
+ FUNCTION GHSERVV   298.15  -7930.43+133.346053*T-24.134*T*LN(T)
+       -0.003098*T**2+1.2175E-07*T**3+69460*T**(-1);
+       790.00  Y  -7967.842+143.291093*T-25.9*T*LN(T)
+       +6.25E-05*T**2-6.8E-07*T**3;
+      2183.00  Y  -41689.864+321.140783*T-47.43*T*LN(T)+6.44389E+31*T**(-9);
+      4000.00  N !
+ FUNCTION GLIQVV    298.15  +20764.117-9.455552*T+GHSERVV-5.19136E-22*T**7;
+      2183.00  Y  -19617.51+311.055983*T-47.43*T*LN(T);
+      4000.00  N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ M. Noori, B. Hallstedt, Calphad, 65, 273-81(2019).
+$
+$ Checked against paper. Checked at 6000 K.
+$
+$ This dataset contains a 5-SL add-on model for sigma and solubility ranges for
+$ all intermetallic phases.
+$
+ PARAMETER  L(LIQUID,NI,V;0) 298.15                 -67757+5.77*T; 6000.00               N 19Noo !
+ PARAMETER  L(LIQUID,NI,V;1) 298.15                 -3161-10*T; 6000.00                  N 19Noo !
+ PARAMETER  L(LIQUID,NI,V;2) 298.15                 +6033-10*T; 6000.00                  N 19Noo !
+$
+ PARAMETER  L(FCC_A1,NI,V:VA;0) 298.15              -67527+6.4*T; 6000.00                N 19Noo !
+ PARAMETER  L(FCC_A1,NI,V:VA;1) 298.15              -52464+10*T; 6000.00                 N 19Noo !
+ PARAMETER  L(FCC_A1,NI,V:VA;2) 298.15              -4245; 6000.00                       N 19Noo !
+$
+ PARAMETER  L(BCC_A2,NI,V:VA;0) 298.15              -39921; 6000.00                      N 19Noo !
+ PARAMETER  L(BCC_A2,NI,V:VA;1) 298.15              -11151; 6000.00                      N 19Noo !
+$
+ PARAMETER  G(NI8V,NI:NI:V) 298.15                  +16*GHSERNI+2*GHSERVV
+             -239505+60.04*T; 6000.00                                        N 19Noo !
+ PARAMETER  G(NI8V,NI:V:NI) 298.15                  +10*GHSERNI+8*GHSERVV
+             -242556; 6000.00                                                N 19Noo !
+ PARAMETER  G(NI8V,NI:V:V) 298.15                   +8*GHSERNI+10*GHSERVV
+             -159140; 6000.00                                                N 19Noo !
+ PARAMETER  G(NI8V,V:NI:NI) 298.15                  +10*GHSERNI+8*GHSERVV
+             -62754; 6000.00                                                 N 19Noo !
+ PARAMETER  G(NI8V,V:NI:V) 298.15                   +8*GHSERNI+10*GHSERVV
+             -146499; 6000.00                                                N 19Noo !
+ PARAMETER  G(NI8V,V:V:NI) 298.15                   +2*GHSERNI+16*GHSERVV
+             -115093+50*T; 6000.00                                           N 19Noo !
+$
+ PARAMETER  G(NI3V_D022,NI:V) 298.15                +3*GHSERNI+GHSERVV
+             -92658+13.86*T; 6000.00                                         N 19Noo !
+ PARAMETER  G(NI3V_D022,V:NI) 298.15                +3*GHSERVV+GHSERNI+1321; 6000.00     N 19Noo !
+ PARAMETER  L(NI3V_D022,NI,V:NI;0) 298.15           -70244; 6000.00                      N 19Noo !
+ PARAMETER  L(NI3V_D022,NI,V:V;0) 298.15            -70244; 6000.00                      N 19Noo !
+ PARAMETER  L(NI3V_D022,NI:NI,V;0) 298.15           -22114; 6000.00                      N 19Noo !
+ PARAMETER  L(NI3V_D022,V:NI,V;0) 298.15            -22114; 6000.00                      N 19Noo !
+$
+ PARAMETER  G(NI2V,NI:V) 298.15                     +2*GHSERNI+GHSERVV
+             -75640+14.21*T; 6000.00                                         N 19Noo !
+ PARAMETER  G(NI2V,V:NI) 298.15                     +2*GHSERVV+GHSERNI-7477; 6000.00     N 19Noo !
+$
+ PARAMETER  G(SIGMA_D8B,NI:NI:NI:NI:V) 298.15       +22*GHSERNI+8*GHSERVV-213659; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:NI:NI:V:NI) 298.15       +22*GHSERNI+8*GHSERVV-241545; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:NI:NI:V:V) 298.15        +14*GHSERNI+16*GHSERVV-158311; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:NI:V:NI:NI) 298.15       +22*GHSERNI+8*GHSERVV-308682; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:NI:V:NI:V) 298.15        +14*GHSERNI+16*GHSERVV-319732; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:NI:V:V:NI) 298.15        +14*GHSERNI+16*GHSERVV-72227; 6000.00                      N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:NI:V:V:V) 298.15         +6*GHSERNI+24*GHSERVV+186402; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:V:NI:NI:NI) 298.15       +26*GHSERNI+4*GHSERVV-82700; 6000.00                      N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:V:NI:NI:V) 298.15        +18*GHSERNI+12*GHSERVV-514231; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:V:NI:V:NI) 298.15        +18*GHSERNI+12*GHSERVV-325603; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:V:NI:V:V) 298.15         +10*GHSERNI+20*GHSERVV-295621; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:V:V:NI:NI) 298.15        +18*GHSERNI+12*GHSERVV-293751; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:V:V:NI:V) 298.15         +10*GHSERNI+20*GHSERVV-515836+69.83*T; 6000.00             N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:V:V:V:NI) 298.15         +10*GHSERNI+20*GHSERVV-24890; 6000.00                      N 19Noo !
+ PARAMETER  G(SIGMA_D8B,NI:V:V:V:V) 298.15          +2*GHSERNI+28*GHSERVV+4315; 6000.00                       N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:NI:NI:NI:NI) 298.15       +28*GHSERNI+2*GHSERVV+133492; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:NI:NI:NI:V) 298.15        +20*GHSERNI+10*GHSERVV-246356; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:NI:NI:V:NI) 298.15        +20*GHSERNI+10*GHSERVV-141203; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:NI:NI:V:V) 298.15         +12*GHSERNI+18*GHSERVV-61597; 6000.00                      N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:NI:V:NI:NI) 298.15        +20*GHSERNI+10*GHSERVV-443997; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:NI:V:NI:V) 298.15         +12*GHSERNI+18*GHSERVV-394103; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:NI:V:V:NI) 298.15         +12*GHSERNI+18*GHSERVV-3674; 6000.00                       N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:NI:V:V:V) 298.15          +4*GHSERNI+26*GHSERVV+248390; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:V:NI:NI:NI) 298.15        +24*GHSERNI+6*GHSERVV-117514; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:V:NI:NI:V) 298.15         +16*GHSERNI+14*GHSERVV-322157; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:V:NI:V:NI) 298.15         +16*GHSERNI+14*GHSERVV-222515; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:V:NI:V:V) 298.15          +8*GHSERNI+22*GHSERVV-268453; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:V:V:NI:NI) 298.15         +16*GHSERNI+14*GHSERVV-315173; 6000.00                     N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:V:V:NI:V) 298.15          +8*GHSERNI+22*GHSERVV-432302+60.34*T; 6000.00             N 19Noo !
+ PARAMETER  G(SIGMA_D8B,V:V:V:V:NI) 298.15          +8*GHSERNI+22*GHSERVV+138108; 6000.00                     N 19Noo !
+$
+ PARAMETER  G(NIV3_A15,NI:V) 298.15                 +GHSERNI+3*GHSERVV
+             -65084+14.97*T; 6000.00                                         N 19Noo !
+ PARAMETER  G(NIV3_A15,V:NI) 298.15                 +GHSERVV+3*GHSERNI-60498; 6000.00    N 19Noo !
+$
+$ metastable
+$
+ PARAMETER  L(HCP_A3,NI,V:VA;0) 298.15              -67527+6.4*T; 6000.00                N Same !
+ PARAMETER  L(HCP_A3,NI,V:VA;1) 298.15              -52464+10*T; 6000.00                 N Same !
+ PARAMETER  L(HCP_A3,NI,V:VA;2) 298.15              -4245; 6000.00                       N Same !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  NI-V(TDB -* +LIQUID +FCC_A1 +BCC_A2 +NI2V +NIV3_A15 +NI3V_D022 +SIGMA_D8B 
+  +NI8V ;P3 TMM:300/2500 *) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  REFLAV 'Laves phase convention: G(LAVES,X:X)=+3*GHSERXX+15000'
+  COST   'COST 507 database, 1998'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  99Gho  'G. Ghosh, Metall. Mater. Trans. A, 30A, 1481-94(1999),
+          SGTE unary database V.5.0, 2009; Ni'
+  19Noo  'M. Noori, B. Hallstedt, Calphad, 65, 273-81(2019); Ni-V'
+!

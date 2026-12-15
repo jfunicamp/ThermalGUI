@@ -1,0 +1,208 @@
+$ Copy of CoTa-02Har.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 54 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Co-Ta from K.C. Hari Kumar et al. 2002
+$
+$ K.C. Hari Kumar, T. Van Rompaey, P. Wollants, Z. Metallkd., 93, 1146-53(2002).
+$
+$ Dataset created 2016.10.17 by Bengt Hallstedt.
+$ 2020.07.05: Modified for use with GES6.
+$
+$ The CO16TA9_C14 parameter is misprinted in the paper.
+$
+$ There is an inverse miscibility gap with a minimum at 5888 K and x(Ta)=0.25.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT CO   HCP_A3                     58.9332    4765.567   30.0400 ! 
+ ELEMENT TA   BCC_A2                    180.9479    5681.872   41.4718 ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : CO,TA : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : CO%,TA : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : CO,TA% : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : CO%,TA : VA : !
+$
+$ Prototype BaPb3 (hR12, R-3m)
+$
+ PHASE CO7TA2 % 2 7 2  !
+ CONSTITUENT CO7TA2 : CO : TA : !
+$
+$ Prototype MgNi2 (hP24, P6_3/mmc)
+$
+ PHASE CO3TA_C36 % 2 3 1  !
+ CONSTITUENT CO3TA_C36 : CO : TA : !
+$
+$ Prototype Cu2Mg (cF24, Fd-3m)
+$
+ PHASE C15_LAVES % 2 2 1  !
+ CONSTITUENT C15_LAVES : CO%,TA : CO,TA% : !
+$
+$ Prototype MgZn2 (hP12, P6_3/mmc)
+$
+ PHASE CO16TA9_C14 % 2 16 9  !
+ CONSTITUENT CO16TA9_C14 : CO : TA : !
+$
+$ Prototype Fe7W6 (hR13, R-3m)
+$
+ PHASE MU_D85 % 4 1 4 2 6 !
+ CONSTITUENT MU_D85 : CO%,TA : TA : CO,TA% : CO : !
+$
+$ Prototype Al2Cu (tI12, I4/mcm)
+$
+ PHASE COTA2_C16 % 2 1 2  !
+ CONSTITUENT COTA2_C16 : CO : TA : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Co
+$
+ PARAMETER  G(HCP_A3,CO:VA) 298.15                  +GHSERCO; 6000.00                    N 91Din !
+ PARAMETER  TC(HCP_A3,CO:VA) 298.15                  1396.00; 6000.00                    N 91Din !
+ PARAMETER  BM(HCP_A3,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+ PARAMETER  G(FCC_A1,CO:VA) 298.15                  +GHSERCO
+             +427.591-0.615248*T; 6000.00                                    N 91Din !
+ PARAMETER  TC(FCC_A1,CO:VA) 298.15                  1396.00; 6000.00                    N 91Din !
+ PARAMETER  BM(FCC_A1,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+ PARAMETER  G(BCC_A2,CO:VA) 298.15                  +GHSERCO+2938-0.7138*T; 6000.00      N 91Din !
+ PARAMETER  TC(BCC_A2,CO:VA) 298.15                  1450.00; 6000.00                    N 91Din !
+ PARAMETER  BM(BCC_A2,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+$PAR  G(CBCC_A12,CO:VA) 298.15                +GHSERCO+4155; 6000.00               N 91Din !
+$PAR  G(CUB_A13,CO:VA) 298.15                 +GHSERCO+3155; 6000.00               N 91Din !
+ PARAMETER  G(LIQUID,CO) 298.15                     +GLIQCO; 6000.00                     N 91Din !
+$
+ PARAMETER  G(C15_LAVES,CO:CO) 298.15               +3*GHSERCO+15000; 6000.00            N REFLAV !
+$
+ FUNCTION GHSERCO   298.15  +310.241+133.36601*T-25.0861*T*LN(T)
+       -0.002654739*T**2-1.7348E-07*T**3+72527*T**(-1);
+      1768.00  Y  -17197.666+253.28374*T-40.5*T*LN(T)+9.3488E+30*T**(-9);
+      6000.00  N !
+ FUNCTION GLIQCO    298.15  +15085.037-8.931932*T+GHSERCO-2.19801E-21*T**7;
+      1768.00  Y  -846.61+243.599944*T-40.5*T*LN(T);
+      6000.00  N !
+ FUNCTION GFCCCO    298.15  +GHSERCO+427.591-0.615248*T;               6000 N !
+ FUNCTION GBCCCO    298.15  +GHSERCO+2938-0.7138*T;                    6000 N !
+$ ------------------------------------------------------------------------------
+$ Ta
+$
+ PARAMETER  G(BCC_A2,TA:VA) 298.15                  +GHSERTA; 6000.00                    N 91Din !
+ PARAMETER  G(FCC_A1,TA:VA) 298.15                  +GHSERTA+16000+1.7*T; 6000.00        N 91Din !
+ PARAMETER  G(HCP_A3,TA:VA) 298.15                  +GHSERTA+12000+2.4*T; 6000.00        N 91Din !
+ PARAMETER  G(LIQUID,TA) 298.15                     +GLIQTA; 6000.00                     N 91Din !
+$
+ PARAMETER  G(C15_LAVES,TA:TA) 298.15               +3*GHSERTA+15000; 6000.00            N REFLAV !
+$
+ FUNCTION GHSERTA   298.15  -7285.889+119.139857*T-23.7592624*T*LN(T)
+       -0.002623033*T**2+1.70109E-07*T**3-3293*T**(-1);
+      1300.00  Y  -22389.955+243.88676*T-41.137088*T*LN(T)
+       +0.006167572*T**2-6.55136E-07*T**3+2429586*T**(-1);
+      2500.00  Y  +229382.886-722.59722*T+78.5244752*T*LN(T)
+       -0.017983376*T**2+1.95033E-07*T**3-93813648*T**(-1);
+      3290.00  Y  -1042384.01+2985.49125*T-362.159132*T*LN(T)
+       +0.043117795*T**2-1.055148E-06*T**3+5.54714342E+08*T**(-1);
+      6000.00  N !
+ FUNCTION GLIQTA    298.15  +29160.975-7.578729*T+GHSERTA;
+      1000.00  Y  +43884.339-61.981795*T+0.0279523*T*LN(T)
+       -0.012330066*T**2+6.14599E-07*T**3-3523338*T**(-1);
+      3290.00  Y  -6314.543+258.110873*T-41.84*T*LN(T);
+      6000.00  N !
+ FUNCTION GFCCTA    298.15  +GHSERTA+16000+1.7*T;                      6000 N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ K.C. Hari Kumar, T. Van Rompaey, P. Wollants, Z. Metallkd., 93, 1146-53(2002).
+$
+$ Checked against paper. Checked at 6000 K.
+$
+$ The CO16TA9_C14 parameter is misprinted in the paper.
+$
+$ There is an inverse miscibility gap with a minimum at 5888 K and x(Ta)=0.25.
+$
+ PARAMETER  L(LIQUID,CO,TA;0) 298.15                -133721+30.666*T; 6000.00            N 02Har !
+ PARAMETER  L(LIQUID,CO,TA;1) 298.15                -24359+13.612*T; 6000.00             N 02Har !
+$
+ PARAMETER  L(FCC_A1,CO,TA:VA;0) 298.15             -21095; 6000.00                      N 02Har !
+ PARAMETER  L(FCC_A1,CO,TA:VA;1) 298.15             -56290; 6000.00                      N 02Har !
+ PARAMETER  TC(FCC_A1,CO,TA:VA;0) 298.15             -503.15; 6000.00                    N 02Har !
+$
+ PARAMETER  L(BCC_A2,CO,TA:VA;0) 298.15             -17613+2.264*T; 6000.00              N 02Har !
+ PARAMETER  L(BCC_A2,CO,TA:VA;1) 298.15             +25649; 6000.00                      N 02Har !
+$
+ PARAMETER  L(HCP_A3,CO,TA:VA;0) 298.15             -7256; 6000.00                       N 02Har !
+$
+ PARAMETER  G(CO7TA2,CO:TA) 298.15                  +7*GHSERCO+2*GHSERTA
+             -231777+43.632*T; 6000.00                                       N 02Har !
+ PARAMETER  G(CO3TA_C36,CO:TA) 298.15               +3*GHSERCO+GHSERTA
+             -108608+16.532*T; 6000.00                                       N 02Har !
+$
+ PARAMETER  G(C15_LAVES,CO:TA) 298.15               +2*GHSERCO+GHSERTA
+             -96486+14.343*T; 6000.00                                        N 02Har !
+ PARAMETER  G(C15_LAVES,TA:CO) 298.15               +2*GHSERTA+GHSERCO
+             +126612-14.667*T; 6000.00                                       N 02Har !
+ PARAMETER  L(C15_LAVES,CO,TA:TA;0) 298.15          +43525; 6000.00                      N 02Har !
+ PARAMETER  L(C15_LAVES,CO:CO,TA;0) 298.15          -4990; 6000.00                       N 02Har !
+$
+$ Original parameter in paper
+$PAR  G(CO16TA9_C14,CO:TA) 298.15             +16*GHSERCO+9*GHSERTA
+$            -786500+109.175*T; 6000.00                                      N 02Har !
+ PARAMETER  G(CO16TA9_C14,CO:TA) 298.15             +16*GHSERCO+9*GHSERTA
+             -789020+107.8725*T; 6000.00                                     N 02Har !
+$
+ PARAMETER  G(MU_D85,CO:TA:CO:CO) 298.15            +7*GFCCCO+4*GHSERTA
+             +2*GBCCCO; 6000.00                                              N 02Har !
+ PARAMETER  G(MU_D85,CO:TA:TA:CO) 298.15            +7*GFCCCO+6*GHSERTA
+             -404716+55.692*T; 6000.00                                       N 02Har !
+ PARAMETER  G(MU_D85,TA:TA:CO:CO) 298.15            +GFCCTA+4*GHSERTA+2*GBCCCO
+             +6*GFCCCO+3341-7.384*T; 6000.00                                 N 02Har !
+ PARAMETER  G(MU_D85,TA:TA:TA:CO) 298.15            +GFCCTA+6*GHSERTA+6*GFCCCO
+             -401375+48.308*T; 6000.00                                       N 02Har !
+$
+ PARAMETER  G(COTA2_C16,CO:TA) 298.15               +GHSERCO+2*GHSERTA
+             -64719+3.12*T; 6000.00                                          N 02Har !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  CO-TA(TDB -* +LIQUID +BCC_A2 +FCC_A1 +HCP_A3 +CO7TA2 +COTA2_C16 +CO3TA_C36
+  +CO16TA9_C14 +C15_LAVES +MU_D85 ;P3 TMM:500/3500 STP:.1/1600/-2) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  REFLAV 'Laves phase convention: G(LAVES,X:X)=+3*GHSERXX+15000'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  02Har  'K.C. Hari Kumar, T. Van Rompaey, P. Wollants,
+          Z. Metallkd., 93, 1146-53(2002); Co-Ta'
+!

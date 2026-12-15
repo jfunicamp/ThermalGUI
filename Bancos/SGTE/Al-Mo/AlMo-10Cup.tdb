@@ -1,0 +1,214 @@
+$ Copy of AlMo-10Cup.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 52 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Al-Mo from D.M. Cupid et al. 2010.
+$
+$ D.M. Cupid, O. Fabrichnaya, F. Ebrahimi, H.J. Seifert,
+$ Intermetallics, 18, 1185-96(2010).
+$
+$ Dataset created 2019.06.30 by Bengt Hallstedt.
+$ 2020.12.20: Modified for use with GES6.
+$
+$ There is an inverse miscibility gap with a minimum at 2742 K and x(Mo)=0.45.
+$ This is below the melting point of Mo.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT AL   FCC_A1                     26.98154   4540.      28.30   ! 
+ ELEMENT MO   BCC_A2                     95.94      4589.0     28.56   ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : AL,MO : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : AL%,MO : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : AL,MO% : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : AL,MO : VA : !
+$
+$ Prototype Al12W (cI26, Im-3)
+$
+ PHASE AL12MO % 2 12 1 !
+ CONSTITUENT AL12MO : AL : MO : !
+$
+$ Prototype Al5Mo (hR12, R-3c), low T
+$ Prototype Al5W (hP12, P6_322), high T
+$
+ PHASE AL5MO % 2 5 1 !
+ CONSTITUENT AL5MO : AL : MO : !
+$
+$ Prototype Al22Mo5 (oF216, Fdd2)
+$
+ PHASE AL22MO5 % 2 22 5 !
+ CONSTITUENT AL22MO5 : AL : MO : !
+$
+$ Prototype Al17Mo4 (mC84, C2)
+$
+ PHASE AL17MO4 % 2 17 4 !
+ CONSTITUENT AL17MO4 : AL : MO : !
+$
+$ Prototype Al4W (mC30, Cm)
+$
+ PHASE AL4MO % 2 4 1 !
+ CONSTITUENT AL4MO : AL : MO : !
+$
+$ Prototype Al3Mo (mC32, Cm)
+$
+ PHASE AL3MO % 2 3 1 !
+ CONSTITUENT AL3MO : AL : MO : !
+$
+$ Prototype Al8Mo3 (mC22, C2/m)
+$
+ PHASE AL8MO3 % 2 8 3 !
+ CONSTITUENT AL8MO3 : AL : MO : !
+$
+$ Unknown structure
+$
+ PHASE AL63MO37 % 2 63 37 !
+ CONSTITUENT AL63MO37 : AL : MO : !
+$
+$ Prototype Cr3Si (cP8, Pm-3n)
+$
+ PHASE ALMO3_A15 % 2 1 3 !
+ CONSTITUENT ALMO3_A15 : AL%,MO : AL,MO% : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Al
+$
+$ BCT_A5 and DIAMOND_A4 added in unary 3.0
+$
+ PARAMETER  G(FCC_A1,AL:VA) 298.15                  +GHSERAL;                2900 N 91Din !
+ PARAMETER  G(BCC_A2,AL:VA) 298.15                  +GHSERAL+10083-4.813*T;  2900 N 91Din !
+ PARAMETER  G(HCP_A3,AL:VA) 298.15                  +GHSERAL+5481-1.8*T;     2900 N 91Din !
+$PAR  G(CBCC_A12,AL:VA) 298.15                +GHSERAL
+$            +10083.4-4.813*T;                                   2900 N 91Din !
+$PAR  G(CUB_A13,AL:VA) 298.15                 +GHSERAL
+$            +10920.44-4.8116*T;                                 2900 N 91Din !
+$PAR  G(BCT_A5,AL) 298.15                     +GHSERAL+10083-4.813*T;  2900 N SGCOST !
+$PAR  G(DIAMOND_A4,AL) 298.15                 +GHSERAL+30*T;           2900 N SGCOST !
+ PARAMETER  G(LIQUID,AL) 298.15                     +GLIQAL;                 2900 N 91Din !
+$
+ PARAMETER  G(ALMO3_A15,AL:AL) 298.15               +4*GHSERAL+40000; 6000.00            N 10Cup !
+$
+ FUNCTION GHSERAL   298.15  -7976.15+137.093038*T-24.3671976*T*LN(T)
+       -0.001884662*T**2-8.77664E-07*T**3+74092*T**(-1);
+       700.00  Y  -11276.24+223.048446*T-38.5844296*T*LN(T)
+       +0.018531982*T**2 -5.764227E-06*T**3+74092*T**(-1);
+       933.47  Y  -11278.361+188.684136*T-31.748192*T*LN(T)
+       -1.230622E+28*T**(-9);
+      2900.00  N !
+ FUNCTION GLIQAL    298.15  +11005.045-11.84185*T+GHSERAL+7.9337E-20*T**7;
+       933.47  Y  -795.991+177.430209*T-31.748192*T*LN(T);
+      2900.00  N !
+$ ------------------------------------------------------------------------------
+$ Mo
+$
+ PARAMETER  G(BCC_A2,MO:VA) 298.15                  +GHSERMO;                5000 N 91Din !
+ PARAMETER  G(FCC_A1,MO:VA) 298.15                  +GHSERMO+15200+0.63*T;   5000 N 91Din !
+ PARAMETER  G(HCP_A3,MO:VA) 298.15                  +GHSERMO+11550;          5000 N 91Din !
+ PARAMETER  G(LIQUID,MO) 298.15                     +GLIQMO;                 5000 N 91Din !
+$
+ PARAMETER  G(ALMO3_A15,MO:MO) 298.15               +4*GHSERMO+40000; 6000.00            N 10Cup !
+$
+ FUNCTION GHSERMO   298.15  -7746.302+131.9197*T-23.56414*T*LN(T)
+       -0.003443396*T**2+5.66283E-07*T**3+65812*T**(-1)-1.30927E-10*T**4;
+      2896.00  Y  -30556.41+283.559746*T-42.63829*T*LN(T)-4.849315E+33*T**(-9);
+      5000.00  N !
+ FUNCTION GLIQMO    298.15  +41831.347-14.694912*T+GHSERMO+4.24519E-22*T**7;
+      2896.00  Y  +3538.963+271.6697*T-42.63829*T*LN(T);
+      5000.00  N !
+ FUNCTION GFCCMO    298.15  +GHSERMO+15200+0.63*T;                     6000 N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ D.M. Cupid, O. Fabrichnaya, F. Ebrahimi, H.J. Seifert,
+$ Intermetallics, 18, 1185-96(2010).
+$
+$ Checked against paper. Checked at 6000 K.
+$
+$ There is an inverse miscibility gap with a minimum at 2742 K and x(Mo)=0.45.
+$ This is below the melting point of Mo.
+$
+ PARAMETER  L(LIQUID,AL,MO;0) 298.15                -148756.738+60.614292*T; 6000.00     N 10Cup !
+ PARAMETER  L(LIQUID,AL,MO;1) 298.15                +84284.5911-26.0603279*T; 6000.00    N 10Cup !
+ PARAMETER  L(LIQUID,AL,MO;2) 298.15                -96206.0414+26.5383283*T; 6000.00    N 10Cup !
+ PARAMETER  L(LIQUID,AL,MO;3) 298.15                +55040.96-23.0458461*T; 6000.00      N 10Cup !
+$
+ PARAMETER  L(BCC_A2,AL,MO:VA;0) 298.15             -73113.2883+22.7704371*T; 6000.00    N 10Cup !
+ PARAMETER  L(BCC_A2,AL,MO:VA;1) 298.15             -16584.5446; 6000.00                 N 10Cup !
+ PARAMETER  L(BCC_A2,AL,MO:VA;2) 298.15             -18877.1914; 6000.00                 N 10Cup !
+$
+ PARAMETER  L(FCC_A1,AL,MO:VA;0) 298.15             -146174.503+75.6992933*T; 6000.00    N 10Cup !
+$
+ PARAMETER  G(AL12MO,AL:MO) 298.15                  +12*GHSERAL+GHSERMO
+             -146292.986+32*T; 6000.00                                       N 10Cup !
+ PARAMETER  G(AL5MO,AL:MO) 298.15                   +5*GHSERAL+GHSERMO
+             -147852.738+37.7948482*T; 6000.00                               N 10Cup !
+ PARAMETER  G(AL22MO5,AL:MO) 298.15                 +22*GHSERAL+5*GHSERMO
+             -740721.623+195.980411*T; 6000.00                               N 10Cup !
+ PARAMETER  G(AL17MO4,AL:MO) 298.15                 +17*GHSERAL+4*GHSERMO
+             -592950.517+158.690172*T; 6000.00                               N 10Cup !
+ PARAMETER  G(AL4MO,AL:MO) 298.15                   +4*GHSERAL+GHSERMO
+             -141877.438+35.4373736*T; 6000.00                               N 10Cup !
+ PARAMETER  G(AL3MO,AL:MO) 298.15                   +3*GHSERAL+GHSERMO
+             -143710.769+40.9417405*T; 6000.00                               N 10Cup !
+ PARAMETER  G(AL8MO3,AL:MO) 298.15                  +8*GHSERAL+3*GHSERMO
+             -432300+128.341056*T; 6000.00                                   N 10Cup !
+ PARAMETER  G(AL63MO37,AL:MO) 298.15                +63*GHSERAL+37*GHSERMO
+             -1901739.23+43.1008259*T; 6000.00                               N 10Cup !
+$
+ PARAMETER  G(ALMO3_A15,AL:MO) 298.15               +GHSERAL+3*GHSERMO
+             -84723.8964+13.3577444*T; 6000.00                               N 10Cup !
+ PARAMETER  G(ALMO3_A15,MO:AL) 298.15               +GHSERMO+3*GHSERAL+40000; 6000.00    N 10Cup !
+ PARAMETER  L(ALMO3_A15,AL,MO:MO;0) 298.15          -10.53001348*T; 6000.00              N 10Cup !
+ PARAMETER  L(ALMO3_A15,AL:AL,MO;0) 298.15          +1.82295398*T; 6000.00               N 10Cup !
+$
+$ metastable
+$
+ PARAMETER  L(HCP_A3,AL,MO:VA;0) 298.15             -146174.503+75.6992933*T; 6000.00    N Same !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  AL-MO(TDB -* +LIQ +AL12MO +AL4MO +AL5MO +AL63MO37 +AL8MO3 +AL22MO5 +AL17MO4
+  +AL3MO +ALMO3_A15 +BCC_A2 +FCC_A1 ;G5 C_S:BCC_B2/Al:MO:VA
+  ;P3 TMM:300/3500 STP:.55/1800) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  SGCOST 'COST 507 database, SGTE unary database V.3.0, 1996; Al, B, Nd, Ti, Zn'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  10Cup  'D.M. Cupid, O. Fabrichnaya, F. Ebrahimi, H.J. Seifert,
+          Intermetallics, 18, 1185-96(2010); Al-Mo'
+!

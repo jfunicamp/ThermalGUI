@@ -1,0 +1,171 @@
+$ Copy of VZr-12Zha.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 42 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for V-Zr from X.-S. Zhao et al. 2012
+$
+$ X.-S. Zhao, G.-H. Yuan, M.-Y. Yao, Q. Yue, J.-Y. Shen,
+$ Calphad, 36, 163-68(2012).
+$
+$ Dataset created 2017.07.16 by Bengt Hallstedt.
+$ 2021.02.05: Modified for use with GES6.
+$
+$ This modelling is not convincing.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT V    BCC_A2                     50.9415    4507.0     30.89   ! 
+ ELEMENT ZR   HCP_A3                     91.22      5566.27    39.1809 ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : V,ZR : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : V,ZR : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : V%,ZR% : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : V,ZR% : VA : !
+$
+$ Prototype Cu2Mg (cF24, Fd-3m)
+$
+ PHASE C15_LAVES % 2 2 1 !
+ CONSTITUENT C15_LAVES : V%,ZR : V,ZR% : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ V
+$
+ PARAMETER  G(BCC_A2,V:VA) 298.15                   +GHSERVV;                4000 N 91Din !
+ PARAMETER  G(FCC_A1,V:VA) 298.15                   +GHSERVV+7500+1.7*T;     4000 N 91Din !
+ PARAMETER  G(HCP_A3,V:VA) 298.15                   +GHSERVV+4000+2.4*T;     4000 N 91Din !
+$PAR  G(CBCC_A12,V:VA) 298.15                 +GHSERVV+9000;           4000 N 91Din !
+$PAR  G(CUB_A13,V:VA) 298.15                  +GHSERVV+10000;          4000 N 91Din !
+ PARAMETER  G(LIQUID,V) 298.15                      +GLIQVV;                 4000 N 91Din !
+$
+ PARAMETER  G(C15_LAVES,V:V) 298.15                 +3*GHSERVV
+             +862.692588-6.90344748*T+1.76390947*T*LN(T); 6000.00            N 12Zha !
+$
+ FUNCTION GHSERVV   298.15  -7930.43+133.346053*T-24.134*T*LN(T)
+       -0.003098*T**2+1.2175E-07*T**3+69460*T**(-1);
+       790.00  Y  -7967.842+143.291093*T-25.9*T*LN(T)
+       +6.25E-05*T**2-6.8E-07*T**3;
+      2183.00  Y  -41689.864+321.140783*T-47.43*T*LN(T)+6.44389E+31*T**(-9);
+      4000.00  N !
+ FUNCTION GLIQVV    298.15  +20764.117-9.455552*T+GHSERVV-5.19136E-22*T**7;
+      2183.00  Y  -19617.51+311.055983*T-47.43*T*LN(T);
+      4000.00  N !
+$ ------------------------------------------------------------------------------
+$ ZR
+$
+$ CUB_A13, CBCC_A12, ORTHORHOMBIC_A20 and TETRAGONAL_U added in unary 4.1
+$
+ PARAMETER  G(HCP_A3,ZR:VA)           130.00  +GHSERZR; 6000.00                    N 91Din !
+ PARAMETER  G(BCC_A2,ZR:VA)           130.00  +GBCCZR; 6000.00                     N 91Din !
+$PAR  G(OMEGA,ZR)               130.00  +GOMEZR; 6000.00                     N 91Din !
+ PARAMETER  G(FCC_A1,ZR:VA)           130.00  +GHSERZR+7600-0.9*T; 6000.00         N 91Din !
+$PAR  G(CBCC_A12,ZR:VA)         130.00  +GHSERZR+4602.2; 6000.00             N 99SGUN !
+$PAR  G(CUB_A13,ZR:VA)          130.00  +GHSERZR+7531.2; 6000.00             N 99SGUN !
+$PAR  G(ORTHORHOMBIC_A20,ZR)    130.00  +GBCCZR+5000; 6000.00                N 99SGUN !
+$PAR  G(TETRAGONAL_U,ZR)        130.00  +GBCCZR+5000; 6000.00                N 99SGUN !
+ PARAMETER  G(LIQUID,ZR)              130.00  +GLIQZR; 6000.00                     N 91Din !
+$
+ PARAMETER  G(C15_LAVES,ZR:ZR) 298.15               +3*GHSERZR
+             +10921.5539-182.129703*T+31.8203762*T*LN(T); 6000.00            N 12Zha !
+$
+ FUNCTION GHSERZR   130.00  -7827.595+125.64905*T-24.1618*T*LN(T)
+       -0.00437791*T**2+34971*T**(-1);
+      2128.00  Y  -26085.921+262.724183*T-42.144*T*LN(T)-1.342896E+31*T**(-9);
+      6000.00  N !
+ FUNCTION GBCCZR    130.00  -525.539+124.9457*T-25.607406*T*LN(T)
+       -3.40084E-04*T**2-9.729E-09*T**3+25233*T**(-1)-7.6143E-11*T**4;
+      2128.00  Y  -4620.034+1.55998*T+GHSERZR+1.4103476E+32*T**(-9);
+      6000.00  N !
+ FUNCTION GOMEZR    130.00  -8878.082+144.432234*T-26.8556*T*LN(T)
+       -0.002799446*T**2+38376*T**(-1);
+      2128.00  Y  -3414.603+2.566675*T+GHSERZR+8.517346E+31*T**(-9);
+      6000.00  N !
+ FUNCTION GLIQZR    130.00  +18147.69-9.080812*T+GHSERZR+1.6275E-22*T**7;
+      2128.00  Y  -8281.26+253.812609*T-42.144*T*LN(T);
+      6000.00  N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ X.-S. Zhao, G.-H. Yuan, M.-Y. Yao, Q. Yue, J.-Y. Shen,
+$ Calphad, 36, 163-68(2012).
+$
+$ Checked against paper and author's tdb. Checked at 6000 K.
+$
+$ This modelling is not convincing.
+$
+ PARAMETER  L(LIQUID,V,ZR;0) 298.15                 +56748.528-35.285689*T; 6000.00      N 12Zha !
+ PARAMETER  L(LIQUID,V,ZR;1) 298.15                 +9735.1185-2.4457875*T; 6000.00      N 12Zha !
+ PARAMETER  L(LIQUID,V,ZR;2) 298.15                 +45221.832-23.326411*T; 6000.00      N 12Zha !
+$
+ PARAMETER  L(BCC_A2,V,ZR:VA;0) 298.15              -7488.5118+26.43697*T; 6000.00       N 12Zha !
+ PARAMETER  L(BCC_A2,V,ZR:VA;1) 298.15              -17783.413+18.643905*T; 6000.00      N 12Zha !
+ PARAMETER  L(BCC_A2,V,ZR:VA;2) 298.15              +52421.082-41.665181*T; 6000.00      N 12Zha !
+$
+ PARAMETER  L(HCP_A3,V,ZR:VA;0) 298.15              +1180172.2+10.096698*T; 6000.00      N 12Zha !
+ PARAMETER  L(HCP_A3,V,ZR:VA;1) 298.15              +1137938.4+25.73129*T; 6000.00       N 12Zha !
+$
+ PARAMETER  G(C15_LAVES,V:ZR) 298.15                +2*GHSERVV+GHSERZR
+             +1135.53119-15.8195494*T+1.34559042*T*LN(T); 6000.00            N 12Zha !
+ PARAMETER  G(C15_LAVES,ZR:V) 298.15                +2*GHSERZR+GHSERVV
+             +8540.86352-133.604731*T+28.3123141*T*LN(T); 6000.00            N 12Zha !
+ PARAMETER  L(C15_LAVES,V,ZR:ZR;0) 298.15           +19133.339-31.652724*T; 6000.00      N 12Zha !
+ PARAMETER  L(C15_LAVES,V,ZR:ZR;1) 298.15           +9002.261+18.724243*T; 6000.00       N 12Zha !
+ PARAMETER  L(C15_LAVES,V,ZR:ZR;2) 298.15           +10837.862-9.3671388*T; 6000.00      N 12Zha !
+ PARAMETER  L(C15_LAVES,V:V,ZR;0) 298.15            -1998.517+40.88416*T; 6000.00        N 12Zha !
+ PARAMETER  L(C15_LAVES,V:V,ZR;1) 298.15            +2478.3464+5.0971524*T; 6000.00      N 12Zha !
+ PARAMETER  L(C15_LAVES,V:V,ZR;2) 298.15            +3388.8469+2.0837273*T; 6000.00      N 12Zha !
+$
+$ Metastable
+$
+ PARAMETER  L(FCC_A1,V,ZR:VA;0) 298.15              -7488.5118+26.43697*T; 6000.00       N Same !
+ PARAMETER  L(FCC_A1,V,ZR:VA;1) 298.15              -17783.413+18.643905*T; 6000.00      N Same !
+ PARAMETER  L(FCC_A1,V,ZR:VA;2) 298.15              +52421.082-41.665181*T; 6000.00      N Same !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  V-ZR(TDB -* +LIQUID +BCC_A2 +HCP_A3 +C15_LAVES ;G5 C_S:BCC/ZR:VA MAJ:BCC/V:VA
+  ;P3 TMM:300/3000 STP:.6/1300/-2) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  REFLAV 'Laves phase convention: G(LAVES,X:X)=+3*GHSERXX+15000'
+  COST   'COST 507 database'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  99SGUN 'SGTE unary database V.4.1, 1999.'
+  12Zha  'X.-S. Zhao, G.-H. Yuan, M.-Y. Yao, Q. Yue, J.-Y. Shen,
+          Calphad, 36, 163-68(2012); V-Zr'
+!

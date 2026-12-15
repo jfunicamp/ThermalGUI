@@ -1,0 +1,229 @@
+$ Copy of CoW-19Wan.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 83 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Co-W from P. Wang et al. 2019.
+$
+$ P. Wang, O.Y. Kontsevoi, G.B. Olson, J. Mater. Sci., 54, 10261-69(2019).
+$
+$ Dataset created 2021.05.29 by Bengt Hallstedt.
+$
+$ Based on the 17Wan assessment. New fcc 4-sl add-on model. Add-on model for
+$ mu-phase (fractional model in the paper converted to integer here). Minor
+$ changes of disordered interactions.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT CO   HCP_A3                     58.9332    4765.567   30.0400 ! 
+ ELEMENT W    BCC_A2                    183.85      4970.0     32.6176 ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : CO,W : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : CO%,W : VA : !
+$
+$ Disordered part of FCC_4SL, identical to FCC_A1
+$
+ PHASE A1_FCC %A 2 1 1 !
+ CONSTITUENT A1_FCC : CO%,W : VA : !
+$
+$ Prototype AuCu3 (cP4, Pm-3m, L1_2) and AuCu (tP4, P4/mmm, L1_0)
+$
+ PHASE FCC_4SL:F %AY 5 0.25 0.25 0.25 0.25 1 !
+ CONSTITUENT FCC_4SL:F : CO,W : CO,W : CO,W : CO,W : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : CO,W% : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : CO%,W : VA : !
+$
+$ Prototype CdMg3 (hP8, P6_3/mmc)
+$
+ PHASE CO3W_D019 % 2 3 1 !
+ CONSTITUENT CO3W_D019 : CO%,W : CO,W% : !
+$
+$ Disordered contribution to MU_D85
+$
+ PHASE DIS_MU %A 1 1 !
+ CONSTITUENT DIS_MU : CO,W : !
+$
+$ Prototype Fe7W6 (hR13, R-3m)
+$
+ PHASE MU_D85 %AP 4 1 4 2 6 !
+ CONSTITUENT MU_D85 : CO,W : CO,W : CO,W : CO,W : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ TYPE_DEFINITION P GES AMEND_PHASE_DESCRIPTION MU_D85 NEVER_DIS DIS_MU !
+ TYPE_DEFINITION Y GES AMEND_PHASE_DESCRIPTION FCC_4SL DIS_PART A1_FCC !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Co
+$
+ PARAMETER  G(HCP_A3,CO:VA) 298.15                  +GHSERCO; 6000.00                    N 91Din !
+ PARAMETER  TC(HCP_A3,CO:VA) 298.15                  1396.00; 6000.00                    N 91Din !
+ PARAMETER  BM(HCP_A3,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+ PARAMETER  G(FCC_A1,CO:VA) 298.15                  +GHSERCO
+             +427.591-0.615248*T; 6000.00                                    N 91Din !
+ PARAMETER  TC(FCC_A1,CO:VA) 298.15                  1396.00; 6000.00                    N 91Din !
+ PARAMETER  BM(FCC_A1,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+ PARAMETER  G(A1_FCC,CO:VA) 298.15                  +GHSERCO
+             +427.591-0.615248*T; 6000.00                                    N 91Din !
+ PARAMETER  TC(A1_FCC,CO:VA) 298.15                  1396.00; 6000.00                    N 91Din !
+ PARAMETER  BM(A1_FCC,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+ PARAMETER  G(BCC_A2,CO:VA) 298.15                  +GHSERCO+2938-0.7138*T; 6000.00      N 91Din !
+ PARAMETER  TC(BCC_A2,CO:VA) 298.15                  1450.00; 6000.00                    N 91Din !
+ PARAMETER  BM(BCC_A2,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+$PAR  G(CBCC_A12,CO:VA) 298.15                +GHSERCO+4155; 6000.00               N 91Din !
+$PAR  G(CUB_A13,CO:VA) 298.15                 +GHSERCO+3155; 6000.00               N 91Din !
+ PARAMETER  G(LIQUID,CO) 298.15                     +GLIQCO; 6000.00                     N 91Din !
+$
+ PARAMETER  G(CO3W_D019,CO:CO) 298.15               +4*GHSERCO+29108; 6000.00            N 19Wan !
+ PARAMETER  G(DIS_MU,CO) 298.15                     +GHSERCO+13322; 6000.00              N 19Wan !
+ PARAMETER  TC(MU_D85,CO:CO:CO:CO) 298.15           +1460; 6000.00                       N 19Wan !
+$ BMAG for 1 mole below
+$PAR  BMAG(MU_D85,CO:CO:CO:CO) 298.15            +1.76; 6000.00                    N 19Wan !
+ PARAMETER  BMAG(MU_D85,CO:CO:CO:CO) 298.15         +539284; 6000.00                     N 19Wan !
+$
+ FUNCTION GHSERCO   298.15  +310.241+133.36601*T-25.0861*T*LN(T)
+       -0.002654739*T**2-1.7348E-07*T**3+72527*T**(-1);
+      1768.00  Y  -17197.666+253.28374*T-40.5*T*LN(T)+9.3488E+30*T**(-9);
+      6000.00  N !
+ FUNCTION GLIQCO    298.15  +15085.037-8.931932*T+GHSERCO-2.19801E-21*T**7;
+      1768.00  Y  -846.61+243.599944*T-40.5*T*LN(T);
+      6000.00  N !
+ FUNCTION GFCCCO    298.15  +GHSERCO+427.59-0.615248*T;                6000 N !
+ FUNCTION GBCCCO    298.15  +GHSERCO+2938-0.7138*T;                    6000 N !
+$ ------------------------------------------------------------------------------
+$ W
+$
+ PARAMETER  G(BCC_A2,W:VA) 298.15                   +GHSERWW; 6000.00                    N 91Din !
+ PARAMETER  G(FCC_A1,W:VA) 298.15                   +GHSERWW+19300+0.63*T; 6000.00       N 91Din !
+ PARAMETER  G(A1_FCC,W:VA) 298.15                   +GHSERWW+19300+0.63*T; 6000.00       N 91Din !
+ PARAMETER  G(HCP_A3,W:VA) 298.15                   +GHSERWW+14750; 6000.00              N 91Din !
+ PARAMETER  G(LIQUID,W) 298.15                      +GLIQWW; 6000.00                     N 91Din !
+$
+ PARAMETER  G(CO3W_D019,W:W) 298.15                 +4*GHSERWW+74274.8; 6000.00          N 17Wan !
+ PARAMETER  G(DIS_MU,W) 298.15                      +GHSERWW+33343.8; 6000.00            N 17Wan !
+$
+ FUNCTION GHSERWW   298.15  -7646.311+130.4*T-24.1*T*LN(T)
+       -0.001936*T**2+2.07E-07*T**3+44500*T**(-1)-5.33E-11*T**4;
+      3695.00  Y  -82868.801+389.362335*T-54*T*LN(T)+1.528621E+33*T**(-9);
+      6000.00  N !
+ FUNCTION GLIQWW    298.15  +52160.584-14.10999*T+GHSERWW-2.713468E-24*T**7;
+      3695.00  Y  -30436.051+375.175*T-54*T*LN(T);
+      6000.00  N !
+ FUNCTION GFCCWW    298.15  +GHSERWW+19300+0.63*T;                     6000 N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ P. Wang, O.Y. Kontsevoi, G.B. Olson, J. Mater. Sci., 54, 10261-69(2019).
+$
+$ Checked against paper and author's tdb. Checked at 6000 K.
+$
+$ Based on the 17Wan assessment. New fcc 4-sl add-on model. Add-on model for
+$ mu-phase (fractional model in the paper converted to integer here). Minor
+$ changes of disordered interactions.
+$
+ PARAMETER  L(LIQUID,CO,W;0) 298.15                 -62718.6+25.5108*T; 6000.00          N 19Wan !
+ PARAMETER  L(LIQUID,CO,W;1) 298.15                 +3901.1; 6000.00                     N 19Wan !
+$
+ PARAMETER  L(FCC_A1,CO,W:VA;0) 298.15              -16432.7+11.3688*T; 6000.00          N 19Wan !
+ PARAMETER  L(FCC_A1,CO,W:VA;1) 298.15              -22554.7+3.3885*T; 6000.00           N 19Wan !
+ PARAMETER  TC(FCC_A1,CO,W:VA;0) 298.15             -8000; 6000.00                       N 19Wan !
+ PARAMETER  TC(FCC_A1,CO,W:VA;1) 298.15             +2637.5; 6000.00                     N 19Wan !
+ PARAMETER  TC(FCC_A1,CO,W:VA;2) 298.15             +1421.6; 6000.00                     N 19Wan !
+ PARAMETER  BM(FCC_A1,CO,W:VA;0) 298.15                -4.92; 6000.00                    N 17Wan !
+$
+ PARAMETER  L(A1_FCC,CO,W:VA;0) 298.15              -16432.7+11.3688*T; 6000.00          N 19Wan !
+ PARAMETER  L(A1_FCC,CO,W:VA;1) 298.15              -22554.7+3.3885*T; 6000.00           N 19Wan !
+ PARAMETER  TC(A1_FCC,CO,W:VA;0) 298.15             -8000; 6000.00                       N 19Wan !
+ PARAMETER  TC(A1_FCC,CO,W:VA;1) 298.15             +2637.5; 6000.00                     N 19Wan !
+ PARAMETER  TC(A1_FCC,CO,W:VA;2) 298.15             +1421.6; 6000.00                     N 19Wan !
+ PARAMETER  BM(A1_FCC,CO,W:VA;0) 298.15                -4.92; 6000.00                    N 17Wan !
+$
+ PARAMETER  G(FCC_4SL,CO:CO:CO:W:VA) 298.15         +GFCO3W; 6000.00                     N 19Wan !
+ PARAMETER  G(FCC_4SL,CO:CO:W:W:VA) 298.15          +GFCO2W2; 6000.00                    N 19Wan !
+ PARAMETER  G(FCC_4SL,CO:W:W:W:VA) 298.15           +GFCOW3; 6000.00                     N 19Wan !
+$
+ PARAMETER  L(BCC_A2,CO,W:VA;0) 298.15              +60000; 6000.00                      N 17Wan !
+$PAR  TC(BCC_A2,CO,W:VA;0) 298.15             -3379; 6000.00                       N 89Fer1 !
+$PAR  BM(BCC_A2,CO,W:VA;0) 298.15                -3.146; 6000.00                   N 89Fer1 !
+$
+$PAR  G(B2_BCC,CO:W:VA) 298.15                -11564.3; 6000.00                    N 17Wan !
+$PAR  G(B2_BCC,W:CO:VA) 298.15                -11564.3; 6000.00                    N 17Wan !
+$
+ PARAMETER  L(HCP_A3,CO,W:VA;0) 298.15              +UN_ASS; 6000.00                     N !
+ PARAMETER  TC(HCP_A3,CO,W:VA;0) 298.15             -4998.5; 6000.00                     N 19Wan !
+ PARAMETER  TC(HCP_A3,CO,W:VA;1) 298.15             +1133.3; 6000.00                     N 19Wan !
+ PARAMETER  BM(HCP_A3,CO,W:VA;0) 298.15                -5.11; 6000.00                    N 17Wan !
+$
+ PARAMETER  G(CO3W_D019,CO:W) 298.15                +3*GHSERCO+GHSERWW
+             -56405.6+30.7532*T; 6000.00                                     N 19Wan !
+ PARAMETER  G(CO3W_D019,W:CO) 298.15                +3*GHSERWW+GHSERCO+34866.8; 6000.00  N 19Wan !
+ PARAMETER  L(CO3W_D019,CO:CO,W;0) 298.15           -20498.4; 6000.00                    N 19Wan !
+$
+ PARAMETER  L(DIS_MU,CO,W;0) 298.15                 +19780.3; 6000.00                    N 19Wan !
+$
+ PARAMETER  G(MU_D85,CO:CO:CO:W) 298.15             +295932; 6000.00                     N 19Wan !
+ PARAMETER  G(MU_D85,CO:CO:W:CO) 298.15             -100180.6; 6000.00                   N 19Wan !
+ PARAMETER  G(MU_D85,CO:CO:W:W) 298.15              +410150; 6000.00                     N 19Wan !
+ PARAMETER  G(MU_D85,CO:W:CO:CO) 298.15             -336986; 6000.00                     N 19Wan !
+ PARAMETER  G(MU_D85,CO:W:CO:W) 298.15              +57746; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,CO:W:W:CO) 298.15              -479839.1+37.2099*T; 6000.00         N 19Wan !
+ PARAMETER  G(MU_D85,CO:W:W:W) 298.15               -58253; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,W:CO:CO:CO) 298.15             -217581; 6000.00                     N 19Wan !
+ PARAMETER  G(MU_D85,W:CO:CO:W) 298.15              +393614; 6000.00                     N 19Wan !
+ PARAMETER  G(MU_D85,W:CO:W:CO) 298.15              -133289; 6000.00                     N 19Wan !
+ PARAMETER  G(MU_D85,W:CO:W:W) 298.15               +497536; 6000.00                     N 17Wan !
+ PARAMETER  G(MU_D85,W:W:CO:CO) 298.15              -265473; 6000.00                     N 19Wan !
+ PARAMETER  G(MU_D85,W:W:CO:W) 298.15               +80080; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,W:W:W:CO) 298.15               -441006.8+7.5595*T; 6000.00          N 19Wan !
+$
+ FUNCTION U1FCOW    298.15  -4500+2.7*T;                               6000 N !
+ FUNCTION GFCO3W    298.15  +3*U1FCOW;                                 6000 N !
+ FUNCTION GFCO2W2   298.15  +14000;                                    6000 N !
+ FUNCTION GFCOW3    298.15  +24700;                                    6000 N !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  CO-W(TDB -* +LIQ +HCP_A3 +FCC_A1 +BCC_A2 +MU_D85 +CO3W_D019
+  ;G5 MAJ:HCP_A3/CO:VA MAJ:BCC_A2/W:VA ;P3 TMM:300/4000 STP:.8/3000/-2) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  REFLAV 'Laves phase convention: G(LAVES,X:X)=+3*GHSERXX+15000'
+  89Fer1 'A. Fernandez Guillermet, Metall. Trans. A, 20A, 935-56(1989); Co-W'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  17Wan  'P. Wang, W. Xiong, U.R. Kattner, C.E. Campbell, E.A. Lass,
+          O.Y. Kontsevoi, G.B. Olson, Calphad, 59, 112-30(2017); Co-W'
+  19Wan  'P. Wang, O.Y. Kontsevoi, G.B. Olson,
+          J. Mater. Sci., 54, 10261-69(2019); Co-W'
+!

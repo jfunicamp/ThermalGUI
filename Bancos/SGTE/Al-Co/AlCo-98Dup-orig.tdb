@@ -1,0 +1,228 @@
+$ Copy of AlCo-98Dup-orig.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 56 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Al-Co from N. Dupin and I. Ansara 1998 (included in LB Vol. 1).
+$
+$ N. Dupin, I. Ansara, Rev. Metall. CIT, 95, 1121-29(1998).
+$
+$ Dataset created 2013.07.07 by Bengt Hallstedt.
+$ 2020.04.21: Corrected magnetic interaction for HCP_A3.
+$ 2020.04.21: Modified for use with GES6.
+$ 2023.06.05: References changed to 95Dup where appropriate.
+$
+$ This dataset is not identical to that presented in the thesis.
+$
+$ There are differences in the invariant equilibria up to 7 K compared to the
+$ paper. The origin is unclear.
+$
+$ This dataset was used to calculate the figures and tables in LB,
+$ but a modified dataset is included in the database.
+$
+$ This dataset uses an asymmetric monolithic model for the B2_BCC phase.
+$
+$ There is a huge inverse stability range for the B2_BCC phase with a minimum at
+$ 3036 K and x(Co)=0.62. This inverese stability range includes pure Co.
+$
+$ The hcp interaction will need to be revised. Currently hcp is far less
+$ stable than fcc or bcc. L(HCP_A3,AL,CO:VA) will need to be in the order of
+$ -100000 J/mol instead of -1830 J/mol.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT AL   FCC_A1                     26.98154   4540.      28.30   ! 
+ ELEMENT CO   HCP_A3                     58.9332    4765.567   30.0400 ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : AL,CO : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : AL,CO : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : AL,CO : VA : !
+$
+$ Prototype CsCl (cP2, Pm-3m)
+$
+ PHASE B2_BCC %B 2 1 1 !
+ CONSTITUENT B2_BCC : AL%,CO : CO%,VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : AL,CO : VA : !
+$
+$ Prototype Al5Co2 (hP28, P6_3/mmc)
+$
+ PHASE AL5CO2_D811 % 2 5 2 !
+ CONSTITUENT AL5CO2_D811 : AL : CO : !
+$
+$ Unknown structure
+$
+ PHASE AL3CO % 2 3 1 !
+ CONSTITUENT AL3CO : AL : CO : !
+$
+$ Prototype Al13Fe4 (mC102, C2/m)
+$
+ PHASE AL13CO4 % 2 13 4 !
+ CONSTITUENT AL13CO4 : AL : CO : !
+$
+$ Prototype Al9Co2 (mP22, P2_1/c)
+$
+ PHASE AL9CO2 % 2 9 2 !
+ CONSTITUENT AL9CO2 : AL : CO : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Al
+$
+$ BCT_A5 and DIAMOND_A4 added in unary 3.0
+$
+ PARAMETER  G(FCC_A1,AL:VA) 298.15                  +GHSERAL;                2900 N 91Din !
+ PARAMETER  G(BCC_A2,AL:VA) 298.15                  +GHSERAL+10083-4.813*T;  2900 N 91Din !
+ PARAMETER  G(HCP_A3,AL:VA) 298.15                  +GHSERAL+5481-1.8*T;     2900 N 91Din !
+$PAR  G(CBCC_A12,AL:VA) 298.15                +GHSERAL
+$            +10083.4-4.813*T;                                   2900 N 91Din !
+$PAR  G(CUB_A13,AL:VA) 298.15                 +GHSERAL
+$            +10920.44-4.8116*T;                                 2900 N 91Din !
+$PAR  G(BCT_A5,AL) 298.15                     +GHSERAL+10083-4.813*T;  2900 N SGCOST !
+$PAR  G(DIAMOND_A4,AL) 298.15                 +GHSERAL+30*T;           2900 N SGCOST !
+ PARAMETER  G(LIQUID,AL) 298.15                     +GLIQAL;                 2900 N 91Din !
+$
+ PARAMETER  G(B2_BCC,AL:VA) 298.15                  +GBCCAL+10000-T; 6000.00             N 95Dup !
+$
+ FUNCTION GHSERAL   298.15  -7976.15+137.093038*T-24.3671976*T*LN(T)
+       -0.001884662*T**2-8.77664E-07*T**3+74092*T**(-1);
+       700.00  Y  -11276.24+223.048446*T-38.5844296*T*LN(T)
+       +0.018531982*T**2 -5.764227E-06*T**3+74092*T**(-1);
+       933.47  Y  -11278.361+188.684136*T-31.748192*T*LN(T)
+       -1.230622E+28*T**(-9);
+      2900.00  N !
+ FUNCTION GLIQAL    298.15  +11005.045-11.84185*T+GHSERAL+7.9337E-20*T**7;
+       933.47  Y  -795.991+177.430209*T-31.748192*T*LN(T);
+      2900.00  N !
+ FUNCTION GBCCAL    298.15  +GHSERAL+10083-4.813*T;                    2900 N !
+$ ------------------------------------------------------------------------------
+$ Co
+$
+ PARAMETER  G(HCP_A3,CO:VA) 298.15                  +GHSERCO; 6000.00                    N 91Din !
+ PARAMETER  TC(HCP_A3,CO:VA) 298.15                  1396.00; 6000.00                    N 91Din !
+ PARAMETER  BM(HCP_A3,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+ PARAMETER  G(FCC_A1,CO:VA) 298.15                  +GHSERCO
+             +427.591-0.615248*T; 6000.00                                    N 91Din !
+ PARAMETER  TC(FCC_A1,CO:VA) 298.15                  1396.00; 6000.00                    N 91Din !
+ PARAMETER  BM(FCC_A1,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+ PARAMETER  G(BCC_A2,CO:VA) 298.15                  +GHSERCO+2938-0.7138*T; 6000.00      N 91Din !
+ PARAMETER  TC(BCC_A2,CO:VA) 298.15                  1450.00; 6000.00                    N 91Din !
+ PARAMETER  BM(BCC_A2,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+$PAR  G(CBCC_A12,CO:VA) 298.15                +GHSERCO+4155; 6000.00               N 91Din !
+$PAR  G(CUB_A13,CO:VA) 298.15                 +GHSERCO+3155; 6000.00               N 91Din !
+ PARAMETER  G(LIQUID,CO) 298.15                     +GLIQCO; 6000.00                     N 91Din !
+$
+ PARAMETER  G(B2_BCC,CO:CO) 298.15                  +2*GBCCCO; 6000.00                   N 95Dup !
+ PARAMETER  G(B2_BCC,CO:VA) 298.15                  +GBCCCO+148500-35.62*T; 6000.00      N 98Dup !
+$
+ FUNCTION GHSERCO   298.15  +310.241+133.36601*T-25.0861*T*LN(T)
+       -0.002654739*T**2-1.7348E-07*T**3+72527*T**(-1);
+      1768.00  Y  -17197.666+253.28374*T-40.5*T*LN(T)+9.3488E+30*T**(-9);
+      6000.00  N !
+ FUNCTION GLIQCO    298.15  +15085.037-8.931932*T+GHSERCO-2.19801E-21*T**7;
+      1768.00  Y  -846.61+243.599944*T-40.5*T*LN(T);
+      6000.00  N !
+ FUNCTION GBCCCO    298.15  +GHSERCO+2938-0.7138*T;                    6000 N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ From N. Dupin and I. Ansara 1998 (included in LB Vol. 1). Originally in
+$ N. Dupin, Thesis, LTPCM, France, 1995.
+$
+$ N. Dupin, I. Ansara, Rev. Metall. CIT, 95, 1121-29(1998).
+$
+$ Checked aginst LB and paper. Checked at 6000 K.
+$
+$ This dataset is not identical to that presented in the thesis.
+$
+$ There are differences in the invariant equilibria up to 7 K compared to the
+$ paper. The origin is unclear.
+$
+$ This dataset was used to calculate the figures and tables in LB,
+$ but a modified dataset is included in the database.
+$
+$ This dataset uses an asymmetric monolithic model for the B2_BCC phase.
+$
+$ There is a huge inverse stability range for the B2_BCC phase with a minimum at
+$ 3036 K and x(Co)=0.62. This inverese stability range includes pure Co.
+$
+$ The hcp interaction will need to be revised. Currently hcp is far less
+$ stable than fcc or bcc. L(HCP_A3,AL,CO:VA) will need to be in the order of
+$ -100000 J/mol instead of -1830 J/mol.
+$
+ PARAMETER  L(LIQUID,AL,CO;0) 298.15                -152470+40.259*T; 6000.00            N 98Dup !
+ PARAMETER  L(LIQUID,AL,CO;1) 298.15                -57527.5+27.0453*T; 6000.00          N 98Dup !
+ PARAMETER  L(LIQUID,AL,CO;2) 298.15                +30494-8.0518*T; 6000.00             N 98Dup !
+ PARAMETER  L(LIQUID,AL,CO;3) 298.15                +24655-11.591*T; 6000.00             N 98Dup !
+$
+ PARAMETER  L(FCC_A1,AL,CO:VA;0) 298.15             -122840+22.925*T; 6000.00            N 95Dup !
+ PARAMETER  L(FCC_A1,AL,CO:VA;1) 298.15             +ZERO; 6000.00                       N 95Dup !
+ PARAMETER  L(FCC_A1,AL,CO:VA;2) 298.15             +24568-4.585*T; 6000.00              N 95Dup !
+ PARAMETER  TC(FCC_A1,AL,CO:VA;0) 298.15            -1830; 6000.00                       N 95Dup !
+ PARAMETER  TC(FCC_A1,AL,CO:VA;1) 298.15             +970; 6000.00                       N 95Dup !
+ PARAMETER  BM(FCC_A1,AL,CO:VA;0) 298.15              +10; 6000.00                       N 95Dup !
+$
+ PARAMETER  G(B2_BCC,AL:CO) 298.15                  +GBCCAL+GBCCCO
+             -138500+34.62*T; 6000.00                                        N 98Dup !
+ PARAMETER  L(B2_BCC,AL,CO:CO;0) 298.15             +45590-32.39*T; 6000.00              N 98Dup !
+ PARAMETER  L(B2_BCC,AL,CO:VA;0) 298.15             +45590-32.39*T; 6000.00              N 98Dup !
+ PARAMETER  L(B2_BCC,AL:CO,VA;0) 298.15             +45030-34.47*T; 6000.00              N 98Dup !
+ PARAMETER  L(B2_BCC,CO:CO,VA;0) 298.15             +45030-34.47*T; 6000.00              N 98Dup !
+$
+ PARAMETER  TC(HCP_A3,AL,CO:VA;0) 298.15            -1830; 6000.00                       N 98Dup !
+ PARAMETER  TC(HCP_A3,AL,CO:VA;1) 298.15             +970; 6000.00                       N 98Dup !
+ PARAMETER  BM(HCP_A3,AL,CO:VA;0) 298.15              +10; 6000.00                       N 98Dup !
+$
+ PARAMETER  G(AL5CO2_D811,AL:CO) 298.15             +5*GHSERAL+2*GHSERCO
+             -335100+81.65*T; 6000.00                                        N 95Dup !
+ PARAMETER  G(AL3CO,AL:CO) 298.15                   +3*GHSERAL+GHSERCO
+             -174490+41.735*T; 6000.00                                       N 95Dup !
+ PARAMETER  G(AL13CO4,AL:CO) 298.15                 +13*GHSERAL+4*GHSERCO
+             -711760+170.4*T; 6000.00                                        N 95Dup !
+ PARAMETER  G(AL9CO2,AL:CO) 298.15                  +9*GHSERAL+2*GHSERCO
+             -391800+103.77*T; 6000.00                                       N 95Dup !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  AL-CO(TDB -* +LIQ +AL13CO4 +AL3CO +AL5CO2_D811 +AL9CO2
+  +A2_BCC +B2_BCC +FCC_A1 +HCP_A3 ;G5 C_S:FCC_L12/CO:AL:VA
+  ;P3 TMM:300/2000 STP:0.8/1200/1 STP:0.6/900/1 ) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  SGCOST 'COST 507 database, SGTE unary database V.3.0, 1996; Al, B, Nd, Ti, Zn'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  95Dup  'N. Dupin, PhD Thesis, LTPCM, Grenoble, France, 1995; Al-Co'
+  98Dup  'N. Dupin, I. Ansara, Rev. Metall. CIT, 95, 1121-29(1998); Al-Co'
+!

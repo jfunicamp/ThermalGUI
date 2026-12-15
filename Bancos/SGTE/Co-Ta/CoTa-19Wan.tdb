@@ -1,0 +1,298 @@
+$ Copy of CoTa-19Wan.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 116 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Co-Ta from P. Wang et al. 2019.
+$
+$ P. Wang, J. Kossmann, U.R. Kattner, M. Palumbo, T. Hammerschmidt, G.B. Olson,
+$ Calphad, 64, 205-12(2019).
+$
+$ Dataset created 2020.07.12 by Bengt Hallstedt.
+$
+$ Add-on 1:4:2:6 fractional model for the mu-phase. Integer model is also
+$ possible with add-on, but the fractional model was used to avoid
+$ recalculation of the parameters.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT CO   HCP_A3                     58.9332    4765.567   30.0400 ! 
+ ELEMENT TA   BCC_A2                    180.9479    5681.872   41.4718 ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : CO,TA : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : CO%,TA : VA : !
+$
+$ Disordered part of FCC_4SL, identical to FCC_A1
+$
+ PHASE A1_FCC %A 2 1 1 !
+ CONSTITUENT A1_FCC : CO%,TA : VA : !
+$
+$ Prototype AuCu3 (cP4, Pm-3m)
+$
+ PHASE FCC_4SL:F %AY 5 0.25 0.25 0.25 0.25 1 !
+ CONSTITUENT FCC_4SL:F : CO%,TA : CO%,TA : CO%,TA : CO,TA% : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : CO,TA% : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : CO%,TA : VA : !
+$
+$ Prototype BaPb3 (hR12, R-3m)
+$
+ PHASE CO7TA2 % 2 7 2 !
+ CONSTITUENT CO7TA2 : CO : TA : !
+$
+$ Prototype MgZn2 (hP12, P6_3/mmc)
+$
+ PHASE CO2TA_C14 %A 3 2 1 3 !
+ CONSTITUENT CO2TA_C14 : CO,TA : CO,TA : CO,TA : !
+$
+$ Prototype Cu2Mg (cF24, Fd-3m)
+$
+ PHASE CO2TA_C15 %A 2 2 1 !
+ CONSTITUENT CO2TA_C15 : CO%,TA : CO,TA% : !
+$
+$ Prototype MgNi2 (hP24, P6_3/mmc)
+$
+ PHASE CO2TA_C36 %A 3 2 1 3 !
+ CONSTITUENT CO2TA_C36 : CO,TA : CO,TA : CO,TA : !
+$
+$ Disordered contribution to MU_D85
+$
+ PHASE DIS_MU %A 1 1 !
+ CONSTITUENT DIS_MU : CO,TA : !
+$
+$ Prototype Fe7W6 (hR13, R-3m)
+$
+ PHASE MU_D85 %AP 4 0.07692 0.30769 0.15385 0.46154 !
+ CONSTITUENT MU_D85 : CO,TA : CO,TA : CO,TA : CO,TA : !
+$
+$ Prototype Al2Cu (tI12, I4/mcm)
+$
+ PHASE COTA2_C16 % 2 1 2 !
+ CONSTITUENT COTA2_C16 : CO%,TA : CO,TA% : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ DEFAULT_COMMAND REJECT_PHASE A1_FCC FCC_4SL !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ TYPE_DEFINITION P GES AMEND_PHASE_DESCRIPTION MU_D85 NEVER_DIS DIS_MU !
+ TYPE_DEFINITION Y GES AMEND_PHASE_DESCRIPTION FCC_4SL DIS_PART A1_FCC !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Co
+$
+ PARAMETER  G(HCP_A3,CO:VA) 298.15                  +GHSERCO; 6000.00                    N 91Din !
+ PARAMETER  TC(HCP_A3,CO:VA) 298.15                  1396.00; 6000.00                    N 91Din !
+ PARAMETER  BM(HCP_A3,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+ PARAMETER  G(FCC_A1,CO:VA) 298.15                  +GHSERCO
+             +427.591-0.615248*T; 6000.00                                    N 91Din !
+ PARAMETER  TC(FCC_A1,CO:VA) 298.15                  1396.00; 6000.00                    N 91Din !
+ PARAMETER  BM(FCC_A1,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+ PARAMETER  G(A1_FCC,CO:VA) 298.15                  +GHSERCO
+             +427.591-0.615248*T; 6000.00                                    N 91Din !
+ PARAMETER  TC(A1_FCC,CO:VA) 298.15                  1396.00; 6000.00                    N 91Din !
+ PARAMETER  BM(A1_FCC,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+ PARAMETER  G(BCC_A2,CO:VA) 298.15                  +GHSERCO+2938-0.7138*T; 6000.00      N 91Din !
+ PARAMETER  TC(BCC_A2,CO:VA) 298.15                  1450.00; 6000.00                    N 91Din !
+ PARAMETER  BM(BCC_A2,CO:VA) 298.15                     1.35; 6000.00                    N 91Din !
+$PAR  G(CBCC_A12,CO:VA) 298.15                +GHSERCO+4155; 6000.00               N 91Din !
+$PAR  G(CUB_A13,CO:VA) 298.15                 +GHSERCO+3155; 6000.00               N 91Din !
+ PARAMETER  G(LIQUID,CO) 298.15                     +GLIQCO; 6000.00                     N 91Din !
+$
+ PARAMETER  G(CO2TA_C14,CO:CO:CO) 298.15            +6*GHSERCO+106807.8; 6000.00         N 19Wan !
+ PARAMETER  TC(CO2TA_C14,CO:CO:CO) 298.15            1400.00; 6000.00                    N 19Wan !
+$PAR  BM(CO2TA_C14,CO:CO:CO) 298.15               1.71; 6000.00                    N 19Wan !
+ PARAMETER  BM(CO2TA_C14,CO:CO:CO) 298.15             395.11; 6000.00                    N 19Wan !
+ PARAMETER  G(CO2TA_C15,CO:CO) 298.15               +3*GHSERCO+63136.8; 6000.00          N 19Wan !
+ PARAMETER  TC(CO2TA_C15,CO:CO) 298.15               1440.00; 6000.00                    N 19Wan !
+$PAR  BM(CO2TA_C15,CO:CO) 298.15                  1.73; 6000.00                    N 19Wan !
+ PARAMETER  BM(CO2TA_C15,CO:CO) 298.15                 19.35; 6000.00                    N 19Wan !
+ PARAMETER  G(CO2TA_C36,CO:CO:CO) 298.15            +6*GHSERCO+114682.2; 6000.00         N 19Wan !
+ PARAMETER  TC(CO2TA_C36,CO:CO:CO) 298.15            1420.00; 6000.00                    N 19Wan !
+$PAR  BM(CO2TA_C36,CO:CO:CO) 298.15               1.72; 6000.00                    N 19Wan !
+ PARAMETER  BM(CO2TA_C36,CO:CO:CO) 298.15             403.96; 6000.00                    N 19Wan !
+ PARAMETER  G(COTA2_C16,CO:CO) 298.15               +3*GHSERCO+121704; 6000.00           N 19Wan !
+ PARAMETER  G(DIS_MU,CO) 298.15                     +GHSERCO+13322; 6000.00              N 19Wan !
+ PARAMETER  TC(MU_D85,CO:CO:CO:CO) 298.15            1460.00; 6000.00                    N 19Wan !
+ PARAMETER  BM(MU_D85,CO:CO:CO:CO) 298.15               1.76; 6000.00                    N 19Wan !
+$
+ FUNCTION GHSERCO   298.15  +310.241+133.36601*T-25.0861*T*LN(T)
+       -0.002654739*T**2-1.7348E-07*T**3+72527*T**(-1);
+      1768.00  Y  -17197.666+253.28374*T-40.5*T*LN(T)+9.3488E+30*T**(-9);
+      6000.00  N !
+ FUNCTION GLIQCO    298.15  +15085.037-8.931932*T+GHSERCO-2.19801E-21*T**7;
+      1768.00  Y  -846.61+243.599944*T-40.5*T*LN(T);
+      6000.00  N !
+ FUNCTION GBCCCO    298.15  +GHSERCO+2938-0.7138*T;                    6000 N !
+$ ------------------------------------------------------------------------------
+$ Ta
+$
+ PARAMETER  G(BCC_A2,TA:VA) 298.15                  +GHSERTA; 6000.00                    N 91Din !
+ PARAMETER  G(FCC_A1,TA:VA) 298.15                  +GHSERTA+16000+1.7*T; 6000.00        N 91Din !
+ PARAMETER  G(A1_FCC,TA:VA) 298.15                  +GHSERTA+16000+1.7*T; 6000.00        N 91Din !
+ PARAMETER  G(HCP_A3,TA:VA) 298.15                  +GHSERTA+12000+2.4*T; 6000.00        N 91Din !
+ PARAMETER  G(LIQUID,TA) 298.15                     +GLIQTA; 6000.00                     N 91Din !
+$
+ PARAMETER  G(CO2TA_C14,TA:TA:TA) 298.15            +6*GHSERTA+58021.8; 6000.00          N 19Wan !
+ PARAMETER  G(CO2TA_C15,TA:TA) 298.15               +3*GHSERTA+33496.5; 6000.00          N 19Wan !
+ PARAMETER  G(CO2TA_C36,TA:TA:TA) 298.15            +6*GHSERTA+62913; 6000.00            N 19Wan !
+ PARAMETER  G(COTA2_C16,TA:TA) 298.15               +3*GHSERTA+144588; 6000.00           N 19Wan !
+ PARAMETER  G(DIS_MU,TA) 298.15                     +GHSERTA+10456.5; 6000.00            N 19Wan !
+$
+ FUNCTION GHSERTA   298.15  -7285.889+119.139857*T-23.7592624*T*LN(T)
+       -0.002623033*T**2+1.70109E-07*T**3-3293*T**(-1);
+      1300.00  Y  -22389.955+243.88676*T-41.137088*T*LN(T)
+       +0.006167572*T**2-6.55136E-07*T**3+2429586*T**(-1);
+      2500.00  Y  +229382.886-722.59722*T+78.5244752*T*LN(T)
+       -0.017983376*T**2+1.95033E-07*T**3-93813648*T**(-1);
+      3290.00  Y  -1042384.01+2985.49125*T-362.159132*T*LN(T)
+       +0.043117795*T**2-1.055148E-06*T**3+5.54714342E+08*T**(-1);
+      6000.00  N !
+ FUNCTION GLIQTA    298.15  +29160.975-7.578729*T+GHSERTA;
+      1000.00  Y  +43884.339-61.981795*T+0.0279523*T*LN(T)
+       -0.012330066*T**2+6.14599E-07*T**3-3523338*T**(-1);
+      3290.00  Y  -6314.543+258.110873*T-41.84*T*LN(T);
+      6000.00  N !
+ FUNCTION GFCCTA    298.15  +GHSERTA+16000+1.7*T;                      6000 N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ P. Wang, J. Kossmann, U.R. Kattner, M. Palumbo, T. Hammerschmidt, G.B. Olson,
+$ Calphad, 64, 205-12(2019).
+$
+$ Checked against paper and author's tdb. Checked at 6000 K.
+$
+$ Add-on 1:4:2:6 fractional model for the mu-phase. Integer model is also
+$ possible with add-on, but the fractional model was used to avoid
+$ recalculation of the parameters.
+$
+ PARAMETER  L(LIQUID,CO,TA;0) 298.15                -141864.9+38.5868*T; 6000.00         N 19Wan !
+ PARAMETER  L(LIQUID,CO,TA;1) 298.15                -1803.2; 6000.00                     N 19Wan !
+ PARAMETER  L(LIQUID,CO,TA;2) 298.15                +11722.5; 6000.00                    N 19Wan !
+$
+ PARAMETER  L(FCC_A1,CO,TA:VA;0) 298.15             -78885+10.561*T; 6000.00             N 19Wan !
+ PARAMETER  L(FCC_A1,CO,TA:VA;1) 298.15             +1945.8; 6000.00                     N 19Wan !
+ PARAMETER  TC(FCC_A1,CO,TA:VA;0) 298.15            -2200; 6000.00                       N 19Wan !
+ PARAMETER  TC(FCC_A1,CO,TA:VA;1) 298.15             -804; 6000.00                       N 19Wan !
+ PARAMETER  BM(FCC_A1,CO,TA:VA;0) 298.15               +1.35; 6000.00                    N 19Wan !
+$
+ PARAMETER  L(A1_FCC,CO,TA:VA;0) 298.15             -78885+10.561*T; 6000.00             N 19Wan !
+ PARAMETER  L(A1_FCC,CO,TA:VA;1) 298.15             +1945.8; 6000.00                     N 19Wan !
+ PARAMETER  TC(A1_FCC,CO,TA:VA;0) 298.15            -2200; 6000.00                       N 19Wan !
+ PARAMETER  TC(A1_FCC,CO,TA:VA;1) 298.15             -804; 6000.00                       N 19Wan !
+ PARAMETER  BM(A1_FCC,CO,TA:VA;0) 298.15               +1.35; 6000.00                    N 19Wan !
+$
+ PARAMETER  G(FCC_4SL,CO:CO:CO:TA:VA) 298.15        +GFCO3TA; 6000.00                    N 19Wan !
+ PARAMETER  G(FCC_4SL,CO:CO:TA:TA:VA) 298.15        +GFCO2TA2; 6000.00                   N 19Wan !
+ PARAMETER  G(FCC_4SL,CO:TA:TA:TA:VA) 298.15        +GFCOTA3; 6000.00                    N 19Wan !
+$
+ PARAMETER  L(BCC_A2,CO,TA:VA;0) 298.15             -55308.6+11.8981*T; 6000.00          N 19Wan !
+ PARAMETER  L(BCC_A2,CO,TA:VA;1) 298.15             -31039.5; 6000.00                    N 19Wan !
+ PARAMETER  TC(BCC_A2,CO,TA:VA;0) 298.15            +1450; 6000.00                       N 19Wan !
+$
+ PARAMETER  L(HCP_A3,CO,TA:VA;0) 298.15             -47726.3; 6000.00                    N 19Wan !
+$
+ PARAMETER  G(CO7TA2,CO:TA) 298.15                  +7*GHSERCO+2*GHSERTA
+             -250417.8+69.5727*T; 6000.00                                    N 19Wan !
+$
+ PARAMETER  G(CO2TA_C14,CO:CO:TA) 298.15            +3*GHSERCO+3*GHSERTA
+             +241326; 6000.00                                                N 19Wan !
+ PARAMETER  G(CO2TA_C14,CO:TA:CO) 298.15            +5*GHSERCO+GHSERTA
+             +61958.4; 6000.00                                               N 19Wan !
+ PARAMETER  G(CO2TA_C14,CO:TA:TA) 298.15            +2*GHSERCO+4*GHSERTA
+             +446838; 6000.00                                                N 19Wan !
+ PARAMETER  G(CO2TA_C14,TA:CO:CO) 298.15            +4*GHSERCO+2*GHSERTA
+             -169054.8+22.1676*T; 6000.00                                    N 19Wan !
+ PARAMETER  G(CO2TA_C14,TA:CO:TA) 298.15            +GHSERCO+5*GHSERTA
+             -882; 6000.00                                                   N 19Wan !
+ PARAMETER  G(CO2TA_C14,TA:TA:CO) 298.15            +3*GHSERCO+3*GHSERTA
+             -158558.4+30.1194*T; 6000.00                                    N 19Wan !
+$
+ PARAMETER  G(CO2TA_C15,CO:TA) 298.15               +2*GHSERCO+GHSERTA
+             -84474.9+10.6572*T; 6000.00                                     N 19Wan !
+ PARAMETER  G(CO2TA_C15,TA:CO) 298.15               +2*GHSERTA+GHSERCO
+             +208296; 6000.00                                                N 19Wan !
+ PARAMETER  L(CO2TA_C15,CO:CO,TA;0) 298.15          -138365.1+41.5305*T; 6000.00         N 19Wan !
+$
+ PARAMETER  G(CO2TA_C36,CO:CO:TA) 298.15            +3*GHSERCO+3*GHSERTA
+             +234600; 6000.00                                                N 19Wan !
+ PARAMETER  G(CO2TA_C36,CO:TA:CO) 298.15            +5*GHSERCO+GHSERTA
+             +70776; 6000.00                                                 N 19Wan !
+ PARAMETER  G(CO2TA_C36,CO:TA:TA) 298.15            +2*GHSERCO+4*GHSERTA
+             +426014.4; 6000.00                                              N 19Wan !
+ PARAMETER  G(CO2TA_C36,TA:CO:CO) 298.15            +4*GHSERCO+2*GHSERTA
+             -166150.8+26.3628*T; 6000.00                                    N 19Wan !
+ PARAMETER  G(CO2TA_C36,TA:CO:TA) 298.15            +GHSERCO+5*GHSERTA
+             +1281.6; 6000.00                                                N 19Wan !
+ PARAMETER  G(CO2TA_C36,TA:TA:CO) 298.15            +3*GHSERCO+3*GHSERTA
+             -126163.2; 6000.00                                              N 19Wan !
+ PARAMETER  L(CO2TA_C36,CO,TA:CO:CO;0) 298.15       -239463.6+34.851*T; 6000.00          N 19Wan !
+$
+ PARAMETER  L(DIS_MU,CO,TA;0) 298.15                +20511.2; 6000.00                    N 19Wan !
+ PARAMETER  G(MU_D85,CO:CO:CO:TA) 298.15            +26036; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,CO:CO:TA:CO) 298.15            -10780; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,CO:CO:TA:TA) 298.15            +35800; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,CO:TA:CO:CO) 298.15            -38941.4+2.5*T; 6000.00              N 19Wan !
+ PARAMETER  G(MU_D85,CO:TA:CO:TA) 298.15            +9041; 6000.00                       N 19Wan !
+ PARAMETER  G(MU_D85,CO:TA:TA:CO) 298.15            -44989.6+3.0882*T; 6000.00           N 19Wan !
+ PARAMETER  G(MU_D85,CO:TA:TA:TA) 298.15            -4936; 6000.00                       N 19Wan !
+ PARAMETER  G(MU_D85,TA:CO:CO:CO) 298.15            -11650; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,TA:CO:CO:TA) 298.15            +38781; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,TA:CO:TA:CO) 298.15            -13840; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,TA:CO:TA:TA) 298.15            +46388; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,TA:TA:CO:CO) 298.15            -18258; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,TA:TA:CO:TA) 298.15            +14471; 6000.00                      N 19Wan !
+ PARAMETER  G(MU_D85,TA:TA:TA:CO) 298.15            -46589.3+5.0752*T; 6000.00           N 19Wan !
+$
+ PARAMETER  G(COTA2_C16,CO:TA) 298.15               +GHSERCO+2*GHSERTA
+             -76500+16.4289*T; 6000.00                                       N 19Wan !
+ PARAMETER  G(COTA2_C16,TA:CO) 298.15               +GHSERTA+2*GHSERCO
+             +55851; 6000.00                                                 N 19Wan !
+ PARAMETER  L(COTA2_C16,CO,TA:TA;0) 298.15          -55000.5-43.83*T; 6000.00            N 19Wan !
+ PARAMETER  L(COTA2_C16,CO:CO,TA;0) 298.15          -189194.1; 6000.00                   N 19Wan !
+$
+ FUNCTION U1FCOTA   298.15  -9163.2+5.9565*T;                          6000 N !
+ FUNCTION GFCO3TA   298.15  +3*U1FCOTA;                                6000 N !
+ FUNCTION GFCO2TA2  298.15  +4*U1FCOTA+25652.8;                        6000 N !
+ FUNCTION GFCOTA3   298.15  +15000;                                    6000 N !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  CO-TA(TDB -* +LIQUID +BCC_A2 +FCC_A1 +HCP_A3 +CO7TA2 +COTA2_C16 +CO2TA_C14
+  +CO2TA_C15 +CO2TA_C36 +DIS_MU +MU_D85 ;P3 TMM:500/3500 STP:.1/1600/-2) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  REFLAV 'Laves phase convention: G(LAVES,X:X)=+3*GHSERXX+15000'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  19Wan  'P. Wang, J. Kossmann, U.R. Kattner, M. Palumbo, T. Hammerschmidt,
+          G.B. Olson, Calphad, 64, 205-12(2019); Co-Ta'
+!

@@ -1,0 +1,211 @@
+$ Copy of AlCr-00Sub.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 56 abbreviated keyword(s) written in full
+$
+$
+$ Database for Al-Cr from N. Subasic 2000.
+$
+$ N. Subasic, Licentiate Thesis, Stockholm, 2000
+$
+$ Dataset created 2009.08.14 by Bengt Hallstedt.
+$ 2020.12.20: Modified for use with GES6.
+$
+$ The use of this dataset is not recommended.
+$
+$ G(AL4CR,AL:CR) is misprinted in the Thesis.
+$ To get the miscibility gap in GAMMA_BRASS: Startpoint at 400K, x(Cr)=0.32
+$ and start conditions y(gamma,cr#3)=0.005, y(gamma#2,cr#3)=0.12 .
+$
+$ The entropy parameters and interactions for GAMMA_BRASS are very large.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT AL   FCC_A1                     26.98154   4540.      28.30   ! 
+ ELEMENT CR   BCC_A2                     51.996     4050.0     23.5429 ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : AL,CR : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : AL%,CR : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : AL,CR% : VA : !
+$
+$ The disordered part of B2_BCC, identical to BCC_A2
+$
+ PHASE A2_BCC %B 2 1 3 !
+ CONSTITUENT A2_BCC : AL,CR% : VA : !
+$
+$ Prototype CsCl (cP2, Pm-3m)
+$
+ PHASE B2_BCC %O 3 0.5 0.5 3 !
+ CONSTITUENT B2_BCC : AL,CR : AL%,CR : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : AL,CR : VA : !
+$
+$ Prototype Al45V7 (mC104, C2/m), also known as Al13Cr2
+$
+ PHASE AL7CR % 2 7 1 !
+ CONSTITUENT AL7CR : AL : CR : !
+$
+$ Prototype Al5Cr (mP48, mC* according to Pauling file)
+$
+ PHASE AL11CR2 % 2 11 2 !
+ CONSTITUENT AL11CR2 : AL : CR : !
+$
+$ Prototype Al4Cr (oC584, Cmcm, epsilon-Al4Cr)
+$
+ PHASE AL4CR % 2 4 1 !
+ CONSTITUENT AL4CR : AL : CR : !
+$
+$ Prototype MoSi2 (tI6, I4/mmm)
+$
+ PHASE ALCR2_C11B % 2 1 2 !
+ CONSTITUENT ALCR2_C11B : AL : CR : !
+$
+$ Gamma-brass; Strukturbericht D81, D82, D83 and D810
+$ Includes phases Al8Cr5 and Al9Cr4
+$
+ PHASE GAMMA_BRASS %L 4 2 2 3 6 !
+ CONSTITUENT GAMMA_BRASS : CR : CR : AL,CR : AL : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ TYPE_DEFINITION O GES AMEND_PHASE_DESCRIPTION B2_BCC DIS_PART A2_BCC !
+ TYPE_DEFINITION L GES A_P_D GAMMA_BRASS C_S 2 CR:CR:CR:AL: !
+ TYPE_DEFINITION L GES A_P_D GAMMA_BRASS MAJ 1 CR:CR:AL:AL: !
+ DEFAULT_COMMAND REJECT_PHASE BCC_A2 HCP_A3 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Al
+$
+$ BCT_A5 and DIAMOND_A4 added in unary 3.0
+$
+ PARAMETER  G(FCC_A1,AL:VA) 298.15                  +GHSERAL;                2900 N 91Din !
+ PARAMETER  G(BCC_A2,AL:VA) 298.15                  +GHSERAL+10083-4.813*T;  2900 N 91Din !
+ PARAMETER  G(A2_BCC,AL:VA) 298.15                  +GHSERAL+10083-4.813*T;  2900 N 91Din !
+ PARAMETER  G(HCP_A3,AL:VA) 298.15                  +GHSERAL+5481-1.8*T;     2900 N 91Din !
+$PAR  G(CBCC_A12,AL:VA) 298.15                +GHSERAL
+$            +10083.4-4.813*T;                                   2900 N 91Din !
+$PAR  G(CUB_A13,AL:VA) 298.15                 +GHSERAL
+$            +10920.44-4.8116*T;                                 2900 N 91Din !
+$PAR  G(BCT_A5,AL) 298.15                     +GHSERAL+10083-4.813*T;  2900 N SGCOST !
+$PAR  G(DIAMOND_A4,AL) 298.15                 +GHSERAL+30*T;           2900 N SGCOST !
+ PARAMETER  G(LIQUID,AL) 298.15                     +GLIQAL;                 2900 N 91Din !
+$
+ FUNCTION GHSERAL   298.15  -7976.15+137.093038*T-24.3671976*T*LN(T)
+       -0.001884662*T**2-8.77664E-07*T**3+74092*T**(-1);
+       700.00  Y  -11276.24+223.048446*T-38.5844296*T*LN(T)
+       +0.018531982*T**2 -5.764227E-06*T**3+74092*T**(-1);
+       933.47  Y  -11278.361+188.684136*T-31.748192*T*LN(T)
+       -1.230622E+28*T**(-9);
+      2900.00  N !
+ FUNCTION GLIQAL    298.15  +11005.045-11.84185*T+GHSERAL+7.9337E-20*T**7;
+       933.47  Y  -795.991+177.430209*T-31.748192*T*LN(T);
+      2900.00  N !
+$ ------------------------------------------------------------------------------
+$ Cr
+$
+ PARAMETER  G(BCC_A2,CR:VA) 298.15                  +GHSERCR; 6000.00                    N 91Din !
+ PARAMETER  TC(BCC_A2,CR:VA) 298.15                  -311.50; 6000.00                    N 91Din !
+ PARAMETER  BM(BCC_A2,CR:VA) 298.15                    -0.008; 6000.00                   N 91Din !
+ PARAMETER  G(A2_BCC,CR:VA) 298.15                  +GHSERCR; 6000.00                    N 91Din !
+ PARAMETER  TC(A2_BCC,CR:VA) 298.15                  -311.50; 6000.00                    N 91Din !
+ PARAMETER  BM(A2_BCC,CR:VA) 298.15                    -0.008; 6000.00                   N 91Din !
+ PARAMETER  G(FCC_A1,CR:VA) 298.15                  +GHSERCR+7284+0.163*T; 6000.00       N 91Din !
+ PARAMETER  TC(FCC_A1,CR:VA) 298.15                 -1109.00; 6000.00                    N 91Din !
+ PARAMETER  BM(FCC_A1,CR:VA) 298.15                    -2.46; 6000.00                    N 91Din !
+ PARAMETER  G(HCP_A3,CR:VA) 298.15                  +GHSERCR+4438; 6000.00               N 91Din !
+ PARAMETER  TC(HCP_A3,CR:VA) 298.15                 -1109.00; 6000.00                    N 91Din !
+ PARAMETER  BM(HCP_A3,CR:VA) 298.15                    -2.46; 6000.00                    N 91Din !
+ PARAMETER  G(LIQUID,CR) 298.15                     +GLIQCR; 6000.00                     N 91Din !
+$
+ FUNCTION GHSERCR   298.15  -8856.94+157.48*T-26.908*T*LN(T)
+       +0.00189435*T**2-1.47721E-06*T**3+139250*T**(-1);
+      2180.00  Y  -34869.344+344.18*T-50*T*LN(T)-2.88526E+32*T**(-9);
+      6000.00  N !
+ FUNCTION GLIQCR    298.15  +24339.955-11.420225*T+GHSERCR+2.37615E-21*T**7;
+      2180.00  Y  -16459.984+335.616316*T-50*T*LN(T);
+      6000.00  N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ N. Subasic, Licentiate Thesis, Stockholm, 2000
+$
+$ The use of this dataset is not recommended.
+$
+$ Checked against paper. Checked at 6000 K.
+$
+$ G(AL4CR,AL:CR) is misprinted in the Thesis.
+$ To get the miscibility gap in GAMMA_BRASS: Startpoint at 400K, x(Cr)=0.32
+$ and start conditions y(gamma,cr#3)=0.005, y(gamma#2,cr#3)=0.12 .
+$
+$ The entropy parameters and interactions for GAMMA_BRASS are very large.
+$
+ PARAMETER  L(LIQUID,AL,CR;0) 298.15                -25435-23.864*T; 6000.00             N 00Sub !
+ PARAMETER  L(LIQUID,AL,CR;1) 298.15                -10338; 6000.00                      N 00Sub !
+$
+ PARAMETER  L(FCC_A1,AL,CR:VA;0) 298.15             -60814; 6000.00                      N 00Sub !
+$
+ PARAMETER  L(BCC_A2,AL,CR:VA;0) 298.15             -51080-14.9*T; 6000.00               N 00Sub !
+ PARAMETER  L(A2_BCC,AL,CR:VA;0) 298.15             -51080-14.9*T; 6000.00               N 00Sub !
+$
+ PARAMETER  G(B2_BCC,AL:CR:VA) 298.15               -10481.27; 6000.00                   N 00Sub !
+ PARAMETER  G(B2_BCC,CR:AL:VA) 298.15               -10481.27; 6000.00                   N 00Sub !
+$
+ PARAMETER  G(AL7CR,AL:CR) 298.15                   +7*GHSERAL+GHSERCR
+             -101307+5.145*T; 6000.00                                        N 00Sub !
+$
+ PARAMETER  G(AL11CR2,AL:CR) 298.15                 +11*GHSERAL+2*GHSERCR
+             -191451+4.186*T; 6000.00                                        N 00Sub !
+$
+ PARAMETER  G(AL4CR,AL:CR) 298.15                   +4*GHSERAL+GHSERCR
+             -87912+0.9139*T; 6000.00                                        N 00Sub !
+$PAR  G(AL4CR,AL:CR) 298.15                   +4*GHSERAL+GHSERCR
+$            -85712+0.9139*T; 6000.00                                        N 00Sub !
+$
+ PARAMETER  G(ALCR2_C11B,AL:CR) 298.15              +GHSERAL+2*GHSERCR
+             -34499-22.1*T; 6000.00                                          N 00Sub !
+$
+ PARAMETER  G(GAMMA_BRASS,CR:CR:AL:AL) 298.15       +9*GHSERAL+4*GHSERCR
+             -228934-49.767*T; 6000.00                                       N 00Sub !
+ PARAMETER  G(GAMMA_BRASS,CR:CR:CR:AL) 298.15       +6*GHSERAL+7*GHSERCR
+             +156868-198.025*T; 6000.00                                      N 00Sub !
+ PARAMETER  L(GAMMA_BRASS,CR:CR:AL,CR:AL;0) 298.15  -600753+146.221*T; 6000.00           N 00Sub !
+ PARAMETER  L(GAMMA_BRASS,CR:CR:AL,CR:AL;1) 298.15  +249245; 6000.00                     N 00Sub !
+$
+$ metastable
+$
+ PARAMETER  L(HCP_A3,AL,CR:VA;0) 298.15             -35000+6*T; 6000.00                  N COST !
+$ ------------------------------------------------------------------------------
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  COST   'COST 507 database; Al-Cr'
+  SGCOST 'COST 507 database, SGTE unary database V.3.0, 1996; Al, B, Nd, Ti, Zn'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425 (1991).'
+  00Sub  'N. Subasic, Licentiate Thesis, Stockholm, 2000; Al-Cr'
+!

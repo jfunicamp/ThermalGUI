@@ -1,0 +1,124 @@
+$ Copy of MoV-02Bra-LB.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 24 abbreviated keyword(s) written in full
+$
+$
+$ Database for Mo-V from J. Bratberg and K. Frisk 2002 (included in LB Vol. 5)
+$
+$ J. Bratberg, K. Frisk, Calphad, 26, 459-76(2002).
+$
+$ Dataset created 2010.02.14 by Bengt Hallstedt.
+$ 2021.01.31: Modified for use with GES6.
+$
+$ There is a miscibility gap in bcc below 1158 K, which is not experimentally
+$ verified.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT MO   BCC_A2                     95.94      4589.0     28.56   ! 
+ ELEMENT V    BCC_A2                     50.9415    4507.0     30.89   ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : MO,V : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : MO,V : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : MO,V : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : MO,V : VA : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Mo
+$
+ PARAMETER  G(BCC_A2,MO:VA) 298.15                  +GHSERMO;                5000 N 91Din !
+ PARAMETER  G(FCC_A1,MO:VA) 298.15                  +GHSERMO+15200+0.63*T;   5000 N 91Din !
+ PARAMETER  G(HCP_A3,MO:VA) 298.15                  +GHSERMO+11550;          5000 N 91Din !
+ PARAMETER  G(LIQUID,MO) 298.15                     +GLIQMO;                 5000 N 91Din !
+$
+ FUNCTION GHSERMO   298.15  -7746.302+131.9197*T-23.56414*T*LN(T)
+       -0.003443396*T**2+5.66283E-07*T**3+65812*T**(-1)-1.30927E-10*T**4;
+      2896.00  Y  -30556.41+283.559746*T-42.63829*T*LN(T)-4.849315E+33*T**(-9);
+      5000.00  N !
+ FUNCTION GLIQMO    298.15  +41831.347-14.694912*T+GHSERMO+4.24519E-22*T**7;
+      2896.00  Y  +3538.963+271.6697*T-42.63829*T*LN(T);
+      5000.00  N !
+ FUNCTION GFCCMO    298.15  +GHSERMO+15200+0.63*T;                     6000 N !
+$ ------------------------------------------------------------------------------
+$ V
+$
+ PARAMETER  G(BCC_A2,V:VA) 298.15                   +GHSERVV;                4000 N 91Din !
+ PARAMETER  G(FCC_A1,V:VA) 298.15                   +GHSERVV+7500+1.7*T;     4000 N 91Din !
+ PARAMETER  G(HCP_A3,V:VA) 298.15                   +GHSERVV+4000+2.4*T;     4000 N 91Din !
+$PAR  G(CBCC_A12,V:VA) 298.15                 +GHSERVV+9000;           4000 N 91Din !
+$PAR  G(CUB_A13,V:VA) 298.15                  +GHSERVV+10000;          4000 N 91Din !
+ PARAMETER  G(LIQUID,V) 298.15                      +GLIQVV;                 4000 N 91Din !
+$
+ FUNCTION GHSERVV   298.15  -7930.43+133.346053*T-24.134*T*LN(T)
+       -0.003098*T**2+1.2175E-07*T**3+69460*T**(-1);
+       790.00  Y  -7967.842+143.291093*T-25.9*T*LN(T)
+       +6.25E-05*T**2-6.8E-07*T**3;
+      2183.00  Y  -41689.864+321.140783*T-47.43*T*LN(T)+6.44389E+31*T**(-9);
+      4000.00  N !
+ FUNCTION GLIQVV    298.15  +20764.117-9.455552*T+GHSERVV-5.19136E-22*T**7;
+      2183.00  Y  -19617.51+311.055983*T-47.43*T*LN(T);
+      4000.00  N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ From J. Bratberg and K. Frisk 2002 (included in LB Vol. 5)
+$
+$ J. Bratberg, K. Frisk, Calphad, 26, 459-76(2002).
+$
+$ Checked against LB and paper. Checked at 6000 K.
+$
+$ There is a miscibility gap in bcc below 1158 K, which is not experimentally
+$ verified.
+$
+ PARAMETER  L(LIQUID,MO,V;0) 298.15                 +17784; 6000.00                      N 02Bra !
+$
+ PARAMETER  L(BCC_A2,MO,V:VA;0) 298.15              +19245; 6000.00                      N 02Bra !
+$
+$ metastable
+$
+ PARAMETER  L(FCC_A1,MO,V:VA;0) 298.15              +ZERO; 6000.00                       N 02Bra !
+ PARAMETER  L(HCP_A3,MO,V:VA;0) 298.15              +ZERO; 6000.00                       N 02Bra !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  MO-V(TDB -* +LIQUID +BCC_A2 ;G5 C_S:BCC_A2/V:VA MAJ:BCC_A2/MO:VA
+    ;P3 TMM:500/3000 STP:.5/600/1 STP:.4/2600/1) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  88And1 'J.-O. Andersson, Calphad, 12, 1-8(1988); Mo-C'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  99Dav  'A. Davydov, U.R. Kattner, J. Phase Equilib., 20, 5-16(1999); Co-Mo'
+  02Bra  'J. Bratberg, K. Frisk, Calphad, 26, 459-76(2002); Mo-V, Mo-V-C'
+!

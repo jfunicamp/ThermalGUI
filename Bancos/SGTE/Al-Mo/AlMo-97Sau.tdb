@@ -1,0 +1,191 @@
+$ Copy of AlMo-97Sau.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 42 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Al-Mo from N. Saunders 1997
+$
+$ N. Saunders, J. Phase Equilib., 18, 370-78(1997).
+$
+$ Dataset created 2016.09.21 by Bengt Hallstedt.
+$ 2020.12.20: Modified for use with GES6.
+$
+$ AlMo is (correctly) modelled as bcc A2.
+$
+$ A non-SGTE lattice stability was used for fcc-Mo. The fcc interaction was
+$ adjusted by Thermodata to reproduce the Mo solubility in fcc-Al. However,
+$ the solubility is only approximately reproduced. Some further adjustment
+$ would be needed.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT AL   FCC_A1                     26.98154   4540.      28.30   ! 
+ ELEMENT MO   BCC_A2                     95.94      4589.0     28.56   ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : AL,MO : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : AL%,MO : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : AL,MO% : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : AL,MO : VA : !
+$
+$ Prototype Al12W (cI26, Im-3)
+$
+ PHASE AL12MO % 2 12 1 !
+ CONSTITUENT AL12MO : AL : MO : !
+$
+$ Prototype Al5Mo (hR12, R-3c), low T
+$ Prototype Al5W (hP12, P6_322), high T
+$
+ PHASE AL5MO % 2 5 1 !
+ CONSTITUENT AL5MO : AL : MO : !
+$
+$ Prototype Al17Mo4 (mC84, C2) and Al4W (mC30, Cm)
+$
+ PHASE AL4MO % 2 4 1 !
+ CONSTITUENT AL4MO : AL : MO : !
+$
+$ Prototype Al8Mo3 (mC22, C2/m)
+$
+ PHASE AL8MO3 % 2 8 3 !
+ CONSTITUENT AL8MO3 : AL : MO : !
+$
+$ Unknown structure
+$
+ PHASE AL63MO37 % 2 63 37 !
+ CONSTITUENT AL63MO37 : AL : MO : !
+$
+$ Prototype Cr3Si (cP8, Pm-3n)
+$
+ PHASE ALMO3_A15 % 2 1 3 !
+ CONSTITUENT ALMO3_A15 : AL : MO : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Al
+$
+$ BCT_A5 and DIAMOND_A4 added in unary 3.0
+$
+ PARAMETER  G(FCC_A1,AL:VA) 298.15                  +GHSERAL;                2900 N 91Din !
+ PARAMETER  G(BCC_A2,AL:VA) 298.15                  +GHSERAL+10083-4.813*T;  2900 N 91Din !
+ PARAMETER  G(HCP_A3,AL:VA) 298.15                  +GHSERAL+5481-1.8*T;     2900 N 91Din !
+$PAR  G(CBCC_A12,AL:VA) 298.15                +GHSERAL
+$            +10083.4-4.813*T;                                   2900 N 91Din !
+$PAR  G(CUB_A13,AL:VA) 298.15                 +GHSERAL
+$            +10920.44-4.8116*T;                                 2900 N 91Din !
+$PAR  G(BCT_A5,AL) 298.15                     +GHSERAL+10083-4.813*T;  2900 N SGCOST !
+$PAR  G(DIAMOND_A4,AL) 298.15                 +GHSERAL+30*T;           2900 N SGCOST !
+ PARAMETER  G(LIQUID,AL) 298.15                     +GLIQAL;                 2900 N 91Din !
+$
+ FUNCTION GHSERAL   298.15  -7976.15+137.093038*T-24.3671976*T*LN(T)
+       -0.001884662*T**2-8.77664E-07*T**3+74092*T**(-1);
+       700.00  Y  -11276.24+223.048446*T-38.5844296*T*LN(T)
+       +0.018531982*T**2 -5.764227E-06*T**3+74092*T**(-1);
+       933.47  Y  -11278.361+188.684136*T-31.748192*T*LN(T)
+       -1.230622E+28*T**(-9);
+      2900.00  N !
+ FUNCTION GLIQAL    298.15  +11005.045-11.84185*T+GHSERAL+7.9337E-20*T**7;
+       933.47  Y  -795.991+177.430209*T-31.748192*T*LN(T);
+      2900.00  N !
+$ ------------------------------------------------------------------------------
+$ Mo
+$
+ PARAMETER  G(BCC_A2,MO:VA) 298.15                  +GHSERMO;                5000 N 91Din !
+ PARAMETER  G(FCC_A1,MO:VA) 298.15                  +GHSERMO+15200+0.63*T;   5000 N 91Din !
+ PARAMETER  G(HCP_A3,MO:VA) 298.15                  +GHSERMO+11550;          5000 N 91Din !
+ PARAMETER  G(LIQUID,MO) 298.15                     +GLIQMO;                 5000 N 91Din !
+$
+ FUNCTION GHSERMO   298.15  -7746.302+131.9197*T-23.56414*T*LN(T)
+       -0.003443396*T**2+5.66283E-07*T**3+65812*T**(-1)-1.30927E-10*T**4;
+      2896.00  Y  -30556.41+283.559746*T-42.63829*T*LN(T)-4.849315E+33*T**(-9);
+      5000.00  N !
+ FUNCTION GLIQMO    298.15  +41831.347-14.694912*T+GHSERMO+4.24519E-22*T**7;
+      2896.00  Y  +3538.963+271.6697*T-42.63829*T*LN(T);
+      5000.00  N !
+ FUNCTION GFCCMO    298.15  +GHSERMO+15200+0.63*T;                     6000 N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ N. Saunders, J. Phase Equilib., 18, 370-78(1997).
+$
+$ Checked against paper. Checked at 6000 K.
+$
+$ AlMo is (correctly) modelled as bcc A2.
+$
+$ A non-SGTE lattice stability was used for fcc-Mo. The fcc interaction was
+$ adjusted by Thermodata to reproduce the Mo solubility in fcc-Al. However,
+$ the solubility is only approximately reproduced. Some further adjustment
+$ would be needed.
+$
+ PARAMETER  L(LIQUID,AL,MO;0) 298.15                -110000+32*T; 6000.00                N 97Sau !
+ PARAMETER  L(LIQUID,AL,MO;1) 298.15                -10000+6.6*T; 6000.00                N 97Sau !
+ PARAMETER  L(LIQUID,AL,MO;2) 298.15                +5000; 6000.00                       N 97Sau !
+$
+ PARAMETER  L(FCC_A1,AL,MO:VA;0) 298.15             -98100+25*T; 6000.00                 N 97Sau !
+ PARAMETER  L(FCC_A1,AL,MO:VA;1) 298.15             -10000+6.6*T; 6000.00                N 13The !
+$
+ PARAMETER  L(BCC_A2,AL,MO:VA;0) 298.15             -85000+20*T; 6000.00                 N 97Sau !
+ PARAMETER  L(BCC_A2,AL,MO:VA;1) 298.15             -8000-5*T; 6000.00                   N 97Sau !
+ PARAMETER  L(BCC_A2,AL,MO:VA;2) 298.15             -30000; 6000.00                      N 97Sau !
+$
+ PARAMETER  G(AL12MO,AL:MO) 298.15                  +12*GHSERAL+GHSERMO
+             -139100+24.245*T; 6000.00                                       N 97Sau !
+ PARAMETER  G(AL5MO,AL:MO) 298.15                   +5*GHSERAL+GHSERMO
+             -138000+26.286*T; 6000.00                                       N 97Sau !
+ PARAMETER  G(AL4MO,AL:MO) 298.15                   +4*GHSERAL+GHSERMO
+             -135000+24*T; 6000.00                                           N 97Sau !
+ PARAMETER  G(AL8MO3,AL:MO) 298.15                  +8*GHSERAL+3*GHSERMO
+             -390170+78.32*T; 6000.00                                        N 97Sau !
+ PARAMETER  G(AL63MO37,AL:MO) 298.15                +63*GHSERAL+37*GHSERMO
+             -1363200-500*T; 6000.00                                         N 97Sau !
+ PARAMETER  G(ALMO3_A15,AL:MO) 298.15               +GHSERAL+3*GHSERMO
+             -101000+12*T; 6000.00                                           N 97Sau !
+$
+$ metastable
+$
+ PARAMETER  L(HCP_A3,AL,MO:VA;0) 298.15             -98100+25*T; 6000.00                 N Same !
+ PARAMETER  L(HCP_A3,AL,MO:VA;1) 298.15             -10000+6.6*T; 6000.00                N Same !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  AL-MO(TDB -* +LIQ +AL12MO +AL4MO +AL5MO +AL63MO37 +AL8MO3
+  +ALMO3_A15 +BCC_A2 +FCC_A1 ;P3 TMM:300/3500 STP:.55/1800) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  SGCOST 'COST 507 database, SGTE unary database V.3.0, 1996; Al, B, Nd, Ti, Zn'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  97Sau  'N. Saunders, J. Phase Equilib., 18, 370-78(1997); Al-Mo'
+  13The  'Thermodata, 2013; Al-Mo'
+!

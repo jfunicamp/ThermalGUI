@@ -1,0 +1,268 @@
+$ Copy of MoNi-99Cui-LB.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 48 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Mo-Ni from Y. Cui et al., 1999 (Included in LB Vol. 4)
+$
+$ Y. Cui, X. Lu, Z. Jin, Metall. Mater. Trans. A, 30A, 2735-44(1999).
+$
+$ Dataset created 2010.02.13 by Bengt Hallstedt.
+$ 2021.01.31: Modified for use with GES6.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT MO   BCC_A2                     95.94      4589.0     28.56   ! 
+ ELEMENT NI   FCC_A1                     58.69      4787.0     29.7955 ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : MO,NI : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : MO,NI% : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : MO%,NI : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : MO,NI : VA : !
+$
+$ Prototype beta-Cu3Ti (oP8, Pmmn)
+$
+ PHASE NI3X_D0A % 2 3 1 !
+ CONSTITUENT NI3X_D0A : MO,NI% : MO%,NI : !
+$
+$ Prototype MoNi4 (tI10, I4/m)
+$
+ PHASE NI4X_D1A % 2 4 1 !
+ CONSTITUENT NI4X_D1A : NI : MO : !
+$
+$ Prototype MoNi (oP56, P2_12_12_1)
+$
+ PHASE MONI % 3 6 5 3 !
+ CONSTITUENT MONI : NI : MO,NI : MO : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Mo
+$
+ PARAMETER  G(BCC_A2,MO:VA) 298.15                  +GHSERMO;                5000 N 91Din !
+ PARAMETER  G(FCC_A1,MO:VA) 298.15                  +GHSERMO+15200+0.63*T;   5000 N 91Din !
+ PARAMETER  G(HCP_A3,MO:VA) 298.15                  +GHSERMO+11550;          5000 N 91Din !
+ PARAMETER  G(LIQUID,MO) 298.15                     +GLIQMO;                 5000 N 91Din !
+$
+$PAR  G(B2_BCC,MO:MO) 298.15                  +2*GHSERMO+100; 6000.00              N 98Hua !
+$PAR  G(B2_BCC,MO:VA) 298.15                  +GHSERMO+20000; 6000.00              N 98Hua !
+$PAR  G(B2_BCC,VA:MO) 298.15                  +GHSERMO+20000; 6000.00              N 98Hua !
+$PAR  L(B2_BCC,MO:MO,VA;0) 298.15             +200000; 6000.00                     N 98Hua !
+$PAR  L(B2_BCC,MO,VA:MO;0) 298.15             +200000; 6000.00                     N 98Hua !
+$PAR  L(B2_BCC,VA:MO,VA;0) 298.15             +200000; 6000.00                     N 98Hua !
+$PAR  L(B2_BCC,MO,VA:VA;0) 298.15             +200000; 6000.00                     N 98Hua !
+$PAR  G(CRNI2_C11B,MO:MO) 298.15              +ZERO; 6000.00                       N 05Tur !
+ PARAMETER  G(NI3X_D0A,MO:MO) 298.15                +4*GHSERMO+180000; 6000.00           N 99Cui !
+$PAR  G(MU_D85,MO:MO:MO) 298.15               +7*GFCCMO+6*GHSERMO
+$            -41400-4.41*T; 6000.00                                          N 99Dav !
+$
+ FUNCTION GHSERMO   298.15  -7746.302+131.9197*T-23.56414*T*LN(T)
+       -0.003443396*T**2+5.66283E-07*T**3+65812*T**(-1)-1.30927E-10*T**4;
+      2896.00  Y  -30556.41+283.559746*T-42.63829*T*LN(T)-4.849315E+33*T**(-9);
+      5000.00  N !
+ FUNCTION GLIQMO    298.15  +41831.347-14.694912*T+GHSERMO+4.24519E-22*T**7;
+      2896.00  Y  +3538.963+271.6697*T-42.63829*T*LN(T);
+      5000.00  N !
+ FUNCTION GFCCMO    298.15  +GHSERMO+15200+0.63*T;                     6000 N !
+$ ------------------------------------------------------------------------------
+$ Ni
+$
+$ FCC_A1 and LIQUID modified in unary 5.0 (slight change in upper T interval)
+$ BCT_A5 added in unary 5.0
+$
+ PARAMETER  G(FCC_A1,NI:VA) 298.15                  +GHSERNI;                3000 N 91Din !
+ PARAMETER  TC(FCC_A1,NI:VA) 298.15                   633.00;                3000 N 91Din !
+ PARAMETER  BM(FCC_A1,NI:VA) 298.15                     0.52;                3000 N 91Din !
+ PARAMETER  G(BCC_A2,NI:VA) 298.15                  +GHSERNI
+             +8715.084-3.556*T;                                  3000 N 91Din !
+ PARAMETER  TC(BCC_A2,NI:VA) 298.15                   575.00;                3000 N 91Din !
+ PARAMETER  BM(BCC_A2,NI:VA) 298.15                     0.85;                3000 N 91Din !
+ PARAMETER  G(HCP_A3,NI:VA) 298.15                  +GHSERNI+1046+1.255*T;   3000 N 91Din !
+ PARAMETER  TC(HCP_A3,NI:VA) 298.15                   633.00;                3000 N 91Din !
+ PARAMETER  BM(HCP_A3,NI:VA) 298.15                     0.52;                3000 N 91Din !
+$PAR  G(BCT_A5,NI) 298.15                     +GHSERNI+10023-4.556*T;  3000 N 99Gho !
+$PAR  G(CBCC_A12,NI:VA) 298.15                +GHSERNI+3556;           3000 N 91Din !
+$PAR  G(CUB_A13,NI:VA) 298.15                 +GHSERNI+2092;           3000 N 91Din !
+ PARAMETER  G(LIQUID,NI) 298.15                     +GLIQNI;                 3000 N 91Din !
+$
+$PAR  G(B2_BCC,NI:NI) 298.15                  +2*GBCCNI; 6000.00                   N 97Ans !
+$PAR  G(B2_BCC,NI:VA) 298.15                  +GBCCNI
+$            +162397.3-27.40575*T; 6000.00                                   N 97Ans !
+$PAR  G(B2_BCC,VA:NI) 298.15                  +GBCCNI
+$            +162397.3-27.40575*T; 6000.00                                   N 97Ans !
+$PAR  L(B2_BCC,NI,VA:NI;0) 298.15             -64024.38+26.49419*T; 6000.00        N 97Ans !
+$PAR  L(B2_BCC,NI:NI,VA;0) 298.15             -64024.38+26.49419*T; 6000.00        N 97Ans !
+$PAR  L(B2_BCC,VA:NI,VA;0) 298.15             +100000; 6000.00                     N 97Ans !
+$PAR  L(B2_BCC,NI,VA:VA;0) 298.15             +100000; 6000.00                     N 97Ans !
+ PARAMETER  G(NI3X_D0A,NI:NI) 298.15                +4*GHSERNI+20000; 6000.00            N 99Cui !
+$
+ FUNCTION GHSERNI   298.15  -5179.159+117.854*T-22.096*T*LN(T)-0.0048407*T**2;
+      1728.00  Y  -27840.62+279.134977*T-43.1*T*LN(T)+1.12754E+31*T**(-9);
+      3000.00  N !
+ FUNCTION GLIQNI    298.15  +16414.686-9.397*T+GHSERNI-3.82318E-21*T**7;
+      1728.00  Y  -9549.817+268.597977*T-43.1*T*LN(T);
+      3000.00  N !
+ FUNCTION GBCCNI    298.15  +GHSERNI+8715.084-3.556*T;                 6000 N !
+$
+ FUNCTION B2NIVA    298.15  +162397.3-27.40575*T;                      6000 N !
+ FUNCTION LB2NIVA   298.15  -64024.38+26.49419*T;                      6000 N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ From Y. Cui et al., 1999 (Included in LB Vol. 4)
+$
+$ Y. Cui, X. Lu, Z. Jin, Metall. Mater. Trans. A, 30A, 2735-44(1999).
+$
+$ Checked against LB and paper. Checked at 6000 K.
+$
+$ A few parameters are slightly different in LBall-v7+fun.tdb. This shifts
+$ equilibria with NI3X_D0A about 0.5 K.
+$
+$ MONI changes to Mo-rich at low T without any apparent reason.
+$ The parameters for MONI seem strange.
+$
+ PARAMETER  L(LIQUID,MO,NI;0) 298.15                -40224+15.75*T; 6000.00              N 99Cui !
+ PARAMETER  L(LIQUID,MO,NI;1) 298.15                +3347; 6000.00                       N 99Cui !
+$
+ PARAMETER  L(FCC_A1,MO,NI:VA;0) 298.15             -3765; 6000.00                       N 99Cui !
+ PARAMETER  L(FCC_A1,MO,NI:VA;1) 298.15             +12548; 6000.00                      N 99Cui !
+$
+ PARAMETER  L(BCC_A2,MO,NI:VA;0) 298.15             +42679; 6000.00                      N 99Cui !
+ PARAMETER  L(BCC_A2,MO,NI:VA;1) 298.15             +4825; 6000.00                       N 99Cui !
+$
+ PARAMETER  G(NI3X_D0A,NI:MO) 298.15                +3*GHSERNI+GHSERMO
+             -13452-0.08*T; 6000.00                                          N 99Cui !
+ PARAMETER  G(NI3X_D0A,MO:NI) 298.15                +3*GHSERMO+GHSERNI
+             +213452+0.08*T; 6000.00                                         N 99Cui !
+ PARAMETER  L(NI3X_D0A,MO,NI:MO;0) 298.15           -4080; 6000.00                       N 99Cui !
+ PARAMETER  L(NI3X_D0A,MO,NI:NI;0) 298.15           -4080; 6000.00                       N 99Cui !
+$ Parameter from LBall-v7+fun.tdb below
+$PAR  L(NI3X_D0A,MO:MO,NI;0) 298.15           -3968; 6000.00                       N 99Cui !
+ PARAMETER  L(NI3X_D0A,MO:MO,NI;0) 298.15           -3804; 6000.00                       N 99Cui !
+$ Parameter from LBall-v7+fun.tdb below
+$PAR  L(NI3X_D0A,NI:MO,NI;0) 298.15           -3968; 6000.00                       N 99Cui !
+ PARAMETER  L(NI3X_D0A,NI:MO,NI;0) 298.15           -3804; 6000.00                       N 99Cui !
+$
+ PARAMETER  G(NI4X_D1A,NI:MO) 298.15                +GHSERMO+4*GHSERNI
+             -16772.5-0.15*T; 6000.00                                        N 99Cui !
+$
+$ Parameter from LBall-v7+fun.tdb is 6.72 J more negative
+ PARAMETER  G(MONI,NI:MO:MO) 298.15                 +6*GHSERNI+8*GHSERMO
+             -65618+368.704*T-47.712*T*LN(T); 6000.00                        N 99Cui !
+ PARAMETER  G(MONI,NI:NI:MO) 298.15                 +6*GHSERNI+5*GBCCNI+3*GHSERMO
+             -19639.2-110.712*T+16.31*T*LN(T); 6000.00                       N 99Cui !
+$
+$ Metastable
+$
+$ Same as fcc (zero in TCFE 1999)
+ PARAMETER  L(HCP_A3,MO,NI:VA;0) 298.15             -3765; 6000.00                       N Same !
+ PARAMETER  L(HCP_A3,MO,NI:VA;1) 298.15             +12548; 6000.00                      N Same !
+$
+$PAR  G(B2_BCC,NI:MO) 298.15                  +GBCCNI+GHSERMO+50000; 6000.00       N 98Hua !
+$PAR  G(B2_BCC,MO:NI) 298.15                  +GBCCNI+GHSERMO+50000; 6000.00       N 98Hua !
+$PAR  L(B2_BCC,MO,NI:MO;0) 298.15             +10000; 6000.00                      N 98Hua !
+$PAR  L(B2_BCC,MO:MO,NI;0) 298.15             +10000; 6000.00                      N 98Hua !
+$PAR  L(B2_BCC,NI:MO,NI;0) 298.15             +10000; 6000.00                      N 98Hua !
+$PAR  L(B2_BCC,MO,NI:NI;0) 298.15             +10000; 6000.00                      N 98Hua !
+$PAR  L(B2_BCC,NI:MO,VA;0) 298.15             +200000; 6000.00                     N 98Hua !
+$PAR  L(B2_BCC,MO,VA:NI;0) 298.15             +200000; 6000.00                     N 98Hua !
+$PAR  L(B2_BCC,MO:NI,VA;0) 298.15             -64024.38+26.49419*T; 6000.00        N 98Hua !
+$PAR  L(B2_BCC,NI,VA:MO;0) 298.15             -64024.38+26.49419*T; 6000.00        N 98Hua !
+$PAR  L(B2_BCC,MO,NI:VA;0) 298.15             +10000; 6000.00                      N 98Hua !
+$PAR  L(B2_BCC,VA:MO,NI;0) 298.15             +10000; 6000.00                      N 98Hua !
+$
+$PAR  G(CHI_A12,NI:MO:MO) 298.15              +24*GHSERNI+10*GHSERMO
+$            +24*GFCCMO; 6000.00                                             N Lin !
+$PAR  G(CHI_A12,NI:MO:NI) 298.15              +48*GHSERNI+10*GHSERMO; 6000.00      N Lin !
+$
+$PAR  G(CRNI2_C11B,MO:NI) 298.15              +GHSERMO+2*GHSERNI
+$            +1000; 6000.00                                                  N 05Tur !
+$
+$ The mu-phase becomes stable above 4180 K at x(ni)=0.83
+$PAR  G(MU_D85,NI:MO:NI) 298.15               +7*GHSERNI+4*GBCCNI+2*GHSERMO
+$            +398566-200*T; 6000.00                                          N 92Fri1 !
+$PAR  G(MU_D85,NI:MO:MO) 298.15               +7*GHSERNI+6*GHSERMO
+$            +28506-47.3*T; 6000.00                                          N 92Fri1 !
+$PAR  G(MU_D85,MO:MO:NI) 298.15               +7*GFCCMO+4*GBCCNI+2*GHSERMO
+$            +3900000; 6000.00                                               N NIST !
+$PAR  L(MU_D85,MO,NI:MO:NI;0) 298.15          +200000; 6000.00                     N NIST !
+$PAR  L(MU_D85,MO,NI:MO:MO;0) 298.15          +200000; 6000.00                     N NIST !
+$
+$ Parameters below from LBall-v7+fun.tdb
+$PAR  G(SIGMA_D8B,NI:MO:MO) 298.15            +10*GHSERNI+20*GHSERMO
+$            +50000; 6000.00                                                 N 02Sun !
+$PAR  G(SIGMA_D8B,NI:MO:NI) 298.15            +26*GHSERNI+4*GHSERMO
+$            +300000; 6000.00                                                N 02Sun !
+$
+$PAR  G(SIGMA_OLD,NI:MO:NI) 298.15            +8*GHSERNI+4*GHSERMO+18*GBCCNI
+$            -16385; 6000.00                                                 N 90Fri3 !
+$PAR  G(SIGMA_OLD,NI:MO:MO) 298.15            +8*GHSERNI+22*GHSERMO
+$            +85622; 6000.00                                                 N 90Fri3 !
+$
+$PAR  G(P_PHASE,NI:NI:MO;0) 298.15            +24*GHSERNI+20*GBCCNI+12*GHSERMO
+$            +208845-100*T; 6000.00                                          N 92Fri1 !
+$PAR  G(P_PHASE,NI:MO:MO;0) 298.15            +24*GHSERNI+32*GHSERMO
+$            +26739-100*T; 6000.00                                           N 92Fri1 !
+$
+$PAR  G(R_PHASE,NI:MO:NI;0) 298.15            +27*GHSERNI+12*GBCCNI+14*GHSERMO
+$            +100000; 6000.00                                                N 92Fri1 !
+$PAR  G(R_PHASE,NI:MO:MO;0) 298.15            +27*GHSERNI+26*GHSERMO
+$            -18000; 6000.00                                                 N 92Fri1 !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  MO-NI(TDB -* +LIQUID +BCC_A2 +FCC_A1 +NI3X_D0A +NI4X_D1A +MONI
+  ;P3 TMM:300/3000 *) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Lin    'Linear combination of lattice stabilities'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  NIST   'NIST-Ni0209 Database, Ursula Kattner, 2002'
+  90Fri3 'K. Frisk, TRITA-MAC 429, Stockholm 1990; Cr-Mo-Ni'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  92Fri1 'K. Frisk, Metall. Trans. A, 23A, 639-49(1992); Fe-Mo-Ni'
+  97Ans  'I. Ansara, N.Dupin, H.L. Lukas, B. Sundman,
+          J. Alloys Compd. 247, 20-30(1997); Al-Ni'
+  98Hua  'W. Huang, UWM, unpublished research, 1998; Al-Mo-Ni'
+  99Cui  'Y. Cui, X. Lu, Z. Jin, Metall. Mater. Trans. A,
+          30A, 2735-44(1999); Mo-Ni'
+  99Dav  'A. Davydov, U.R. Kattner, J. Phase Equilib., 20, 5-16(1999); Co-Mo'
+  99Gho  'G. Ghosh, Metall. Mater. Trans. A, 30A, 1481-94(1999),
+          SGTE unary database V.5.0, 2009; Ni'
+  02Sun  'B. Sundman, modified sigma parameters for various ternaries, 2002'
+  05Tur  'P.E.A. Turchi, L. Kaufman, Z.-K. Liu,
+          Calphad, 30, 70-87(2006); Cr-Ni, Cr-Mo-Ni'
+!

@@ -1,0 +1,199 @@
+$ Copy of CrNi-21Hao-3g.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 52 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Cr-Ni from L. Hao et al. 2021.
+$
+$ L. Hao, A. Ruban, W. Xiong, Calphad, 73, 102268(2021).
+$
+$ Dataset created 2024.10.17 by Bengt Hallstedt.
+$
+$ This database cannot be used with GES6. It does not understand the THETA
+$ identifier.
+$
+$ 3rd generation modelling. New models for elemental Cr and Ni and new
+$ magnetic model. Melting temperature of Cr changed from 2180 K to 2136 K.
+$ An A+B*T shift makes the entropy non-zero at 0 K. 
+$
+$ CrNi2 is not 3g. Its Gibbs energy is written relative to GHSERXX, which do
+$ not include the Einstein contribution to the Gibbs energy, i.e. highly
+$ questionable. This means that the heat capacity of CrNi2 is about zero.
+$ The author's tdb does not correctly reproduce the CrNi2 phase field in the
+$ paper. For the calculations in the paper the Gibbs energy of CrNi2 was
+$ obviously defined differently, unclear how. In 3g one cannot simply write
+$ a Delta-G. No attempt was made to correct this and the max T of CrNi2 is
+$ 407 K instead of 863 K.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 1.00 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT CR   BCC_A2                     51.996     4050.0     23.5429 ! 
+ ELEMENT NI   FCC_A1                     58.69      4787.0     29.7955 ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : CR,NI : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : CR,NI% : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : CR%,NI : VA : !
+$
+$ Prototype MoPt2 (oP6, Immm)
+$
+ PHASE CRNI2 % 2 1 2 !
+ CONSTITUENT CRNI2 : CR%,NI : CR,NI% : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC 0 0.25 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC 0 0.37 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Cr
+$
+$ 3rd generation data.
+$
+ PARAMETER  G(BCC_A2,CR:VA) 1.00                  +GHSERCR; 6000.00                    N 21Hao !
+ PARAMETER  THETA(BCC_A2,CR:VA) 1.00              +1*LN(344); 6000.00                  N 21Hao !
+ PARAMETER  TC(BCC_A2,CR:VA) 1.00                  -311.50; 6000.00                    N 91Din !
+ PARAMETER  NT(BCC_A2,CR:VA) 1.00                  +311.50; 6000.00                    N 91Din !
+ PARAMETER  BMAG(BCC_A2,CR:VA) 1.00                  +0.0135; 6000.00                  N 21Hao !
+ PARAMETER  G(FCC_A1,CR:VA) 1.00                  +GFCCCR; 6000.00                     N 21Hao !
+ PARAMETER  THETA(FCC_A1,CR:VA) 1.00              +1*LN(356); 6000.00                  N 21Hao !
+ PARAMETER  G(LIQUID,CR) 1.00                     +GLIQCR; 6000.00                     N 21Hao !
+ PARAMETER  THETA(LIQUID,CR) 1.00                 +1*LN(260); 6000.00                  N 21Hao !
+ PARAMETER  GD(LIQUID,CR) 1.00                    +40974.1845-13.89*T
+            -0.190447362*T*LN(T); 6000.00                                    N 21Hao !
+$
+ PARAMETER  G(CRNI2,CR:CR) 1.00                   +3*GHSERCR+21081; 6000.00            N 21Hao !
+$
+ FUNCTION  GHSERCR    1.00  +GBCCCRL+30.574229-0.111494976*T;
+      2136.00  Y  +GBCCCRH+30.574229-0.111494976*T;
+      6000.00  N !
+ FUNCTION  GFCCCR     1.00  -2810.13100-7.28682048E-04*T**2
+       -1.06068156E-06*T**3;
+      2136.00  Y  -60660.8960+272.732303*T+37.8126465*T
+       -37.8126465*T*LN(T)-2.52807159E+17*T**(-5)+3.92481496E+38*T**(-11);
+      6000.00  N !
+ FUNCTION  GLIQCR     1.00  +15304.3907-0.00305280790*T**2;            6000 N !
+$
+ FUNCTION  GBCCCRL    1.00  -8380.46986-7.28682048E-04*T**2
+       -1.06068156E-06*T**3;
+      6000.00  N !
+ FUNCTION  GBCCCRH    1.00  -66230.8650+272.730977*T+37.8124734*T
+       -37.8124734*T*LN(T)-2.52807159E+17*T**(-5)+3.92481496E+38*T**(-11);
+      6000.00  N !
+$ ------------------------------------------------------------------------------
+$ Ni
+$
+$ 3rd generation data.
+$
+ PARAMETER  G(FCC_A1,NI:VA) 1.00                  +GHSERNI; 6000.00                    N 21Hao !
+ PARAMETER  THETA(FCC_A1,NI:VA) 1.00              +1*LN(288); 6000.00                  N 21Hao !
+ PARAMETER  TC(FCC_A1,NI:VA) 1.00                  +633.00; 6000.00                    N 91Din !
+ PARAMETER  NT(FCC_A1,NI:VA) 1.00                  -633.00; 6000.00                    N 91Din !
+ PARAMETER  BMAG(FCC_A1,NI:VA) 1.00                  +0.52; 6000.00                    N 91Din !
+ PARAMETER  G(BCC_A2,NI:VA) 1.00                  +GBCCNI; 6000.00                     N 21Hao !
+ PARAMETER  THETA(BCC_A2,NI:VA) 1.00              +1*LN(288); 6000.00                  N 21Hao !
+ PARAMETER  TC(BCC_A2,NI:VA) 1.00                  +456.00; 6000.00                    N 21Hao !
+ PARAMETER  NT(BCC_A2,NI:VA) 1.00                  -456.00; 6000.00                    N 21Hao !
+ PARAMETER  BMAG(BCC_A2,NI:VA) 1.00                  +0.52; 6000.00                    N 21Hao !
+ PARAMETER  G(LIQUID,NI) 1.00                     +GLIQNI; 6000.00                     N 21Hao !
+ PARAMETER  THETA(LIQUID,NI) 1.00                 +1*LN(163); 6000.00                  N 21Hao !
+ PARAMETER  GD(LIQUID,NI) 1.00                    +45982.4721-10.11*T
+            -0.438342374*T*LN(T); 6000.00                                    N 21Hao !
+$
+ PARAMETER  G(CRNI2,NI:NI) 1.00                   +3*GHSERNI+88105; 6000.00            N 21Hao !
+$
+ FUNCTION  GHSERNI    1.00  +GFCCNIL+1857.394488-3.481371266*T;
+      1728.00  Y  +GFCCNIH+1857.394488-3.481371266*T;
+      6000.00  N !
+ FUNCTION  GBCCNI     1.00  +GBCCNIL+1397.517799-3.481371266*T;
+      1728.00  Y  +GBCCNIH+1397.517799-3.481371266*T;
+      6000.00  N !
+ FUNCTION  GLIQNI     1.00  +8875.43536-0.00166245786*T**2;            6000 N !
+$
+ FUNCTION  GFCCNIL    1.00  -8381.06180-0.00357550000*T**2
+       -6.74033504E-15*T**5;
+      6000.00  N !
+ FUNCTION  GFCCNIH    1.00  -29632.4682+119.928191*T+17.6705304*T
+       -17.6705304*T*LN(T)+5.47045839E+18*T**(-5)-1.10045747E+37*T**(-11);
+      6000.00  N !
+ FUNCTION  GBCCNIL    1.00  +768.938202-0.00357550000*T**2
+       -6.74033504E-15*T**5;
+      6000.00  N !
+ FUNCTION  GBCCNIH    1.00  -20489.1168+119.956846*T+17.6743753*T
+       -17.6743753*T*LN(T)+5.47045839E+18*T**(-5)-1.10045747E+37*T**(-11);
+      6000.00  N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ L. Hao, A. Ruban, W. Xiong, Calphad, 73, 102268(2021).
+$
+$ Checked against paper and author's tdb. Checked at 6000 K.
+$
+$ 3rd generation modelling. New models for elemental Cr and Ni and new
+$ magnetic model. Melting temperature of Cr changed from 2180 K to 2136 K.
+$ An A+B*T shift makes the entropy non-zero at 0 K. 
+$
+$ CrNi2 is not 3g. Its Gibbs energy is written relative to GHSERXX, which do
+$ not include the Einstein contribution to the Gibbs energy, i.e. highly
+$ questionable. This means that the heat capacity of CrNi2 is about zero.
+$ The author's tdb does not correctly reproduce the CrNi2 phase field in the
+$ paper. For the calculations in the paper the Gibbs energy of CrNi2 was
+$ obviously defined differently, unclear how. In 3g one cannot simply write
+$ a Delta-G. No attempt was made to correct this and the max T of CrNi2 is
+$ 407 K instead of 863 K.
+$
+ PARAMETER  L(LIQUID,CR,NI;0) 1.00                -14405+3.035*T; 6000.00              N 21Hao !
+ PARAMETER  L(LIQUID,CR,NI;1) 1.00                +1143; 6000.00                       N 21Hao !
+$
+ PARAMETER  L(FCC_A1,CR,NI:VA;0) 1.00             +8419-9.413*T; 6000.00               N 21Hao !
+ PARAMETER  L(FCC_A1,CR,NI:VA;1) 1.00             +25557-12.933*T; 6000.00             N 21Hao !
+ PARAMETER  TC(FCC_A1,CR,NI:VA;0) 1.00            -5210.09; 6000.00                    N 21Hao !
+ PARAMETER  BMAG(FCC_A1,CR,NI:VA;0) 1.00             -4.28; 6000.00                    N 21Hao !
+$
+ PARAMETER  L(BCC_A2,CR,NI:VA;0) 1.00             +11748-12.380*T; 6000.00             N 21Hao !
+ PARAMETER  L(BCC_A2,CR,NI:VA;1) 1.00             +40662-13.099*T; 6000.00             N 21Hao !
+ PARAMETER  TC(BCC_A2,CR,NI:VA;0) 1.00            -11127.98; 6000.00                   N 21Hao !
+ PARAMETER  NT(BCC_A2,CR,NI:VA;0) 1.00            -10967.41; 6000.00                   N 21Hao !
+ PARAMETER  BMAG(BCC_A2,CR,NI:VA;0) 1.00            -12.24; 6000.00                    N 21Hao !
+$
+ PARAMETER  G(CRNI2,CR:NI) 1.00                   +GHSERCR+2*GHSERNI
+             -14849+6.277*T; 6000.00                                         N 21Hao !
+ PARAMETER  G(CRNI2,NI:CR) 1.00                   +GHSERNI+2*GHSERCR
+             +124035-6.277*T; 6000.00                                        N 21Hao !
+ PARAMETER  L(CRNI2,CR,NI:*;0) 1.00               -88982; 6000.00                      N 21Hao !
+ PARAMETER  L(CRNI2,*:CR,NI;0) 1.00               +31662; 6000.00                      N 21Hao !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  CR-NI(TDB -* +LIQ +BCC_A2 +FCC_A1 +CRNI2 ;P3 TMM:300/2500 *) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Lin    'Linear combination of lattice stabilities'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  21Hao  'L. Hao, A. Ruban, W. Xiong, Calphad, 73, 102268(2021); Cr-Ni'
+!

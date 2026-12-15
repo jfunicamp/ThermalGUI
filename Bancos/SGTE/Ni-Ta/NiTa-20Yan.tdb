@@ -1,0 +1,221 @@
+$ Copy of NiTa-20Yan.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 67 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Ni-Ta from C. Zhou et al. 2019.
+$
+$ B. Yang, C. Guo, C. Li, Z. Du, J. Phase Equilib. Diffus., 41, 500-21(2020).
+$
+$ Dataset created 2023.11.28 by Bengt Hallstedt.
+$
+$ Slightly modified from 18Zho to be compatible with Fe-Ta from 15Raj.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT NI   FCC_A1                     58.69      4787.0     29.7955 ! 
+ ELEMENT TA   BCC_A2                    180.9479    5681.872   41.4718 ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : NI,TA : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : NI%,TA : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : NI,TA% : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : NI,TA : VA : !
+$
+$ Prototype NbPt3 (mP16, P2_1/m), high T
+$ Prototype Al3Ti (tI8, I4/mmm), low T
+$
+ PHASE NI3TA % 2 3 1 !
+ CONSTITUENT NI3TA : NI%,TA : NI,TA% : !
+$
+$ Prototype MoSi2 (tI6, I4/mmm)
+$
+ PHASE NI2TA_C11B % 2 2 1 !
+ CONSTITUENT NI2TA_C11B : NI%,TA : NI,TA% : !
+$
+$ Prototype Fe7W6 (hR13, R-3m; mu-phase)
+$
+ PHASE NITA_D85 % 4 1 4 2 6 !
+ CONSTITUENT NITA_D85 : NI,TA : TA : NI,TA : NI%,TA : !
+$
+$ Prototype Al2Cu (tI12, I4/mcm; theta)
+$
+ PHASE NITA2_C16 % 2 1 2 !
+ CONSTITUENT NITA2_C16 : NI%,TA : NI,TA% : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Ni
+$
+$ FCC_A1 and LIQUID modified in unary 5.0 (slight change in upper T interval)
+$ BCT_A5 added in unary 5.0
+$
+ PARAMETER  G(FCC_A1,NI:VA) 298.15                  +GHSERNI;                3000 N 91Din !
+ PARAMETER  TC(FCC_A1,NI:VA) 298.15                   633.00;                3000 N 91Din !
+ PARAMETER  BM(FCC_A1,NI:VA) 298.15                     0.52;                3000 N 91Din !
+ PARAMETER  G(BCC_A2,NI:VA) 298.15                  +GHSERNI
+             +8715.084-3.556*T;                                  3000 N 91Din !
+ PARAMETER  TC(BCC_A2,NI:VA) 298.15                   575.00;                3000 N 91Din !
+ PARAMETER  BM(BCC_A2,NI:VA) 298.15                     0.85;                3000 N 91Din !
+ PARAMETER  G(HCP_A3,NI:VA) 298.15                  +GHSERNI+1046+1.255*T;   3000 N 91Din !
+ PARAMETER  TC(HCP_A3,NI:VA) 298.15                   633.00;                3000 N 91Din !
+ PARAMETER  BM(HCP_A3,NI:VA) 298.15                     0.52;                3000 N 91Din !
+$PAR  G(BCT_A5,NI) 298.15                     +GHSERNI+10023-4.556*T;  3000 N 99Gho !
+$PAR  G(CBCC_A12,NI:VA) 298.15                +GHSERNI+3556;           3000 N 91Din !
+$PAR  G(CUB_A13,NI:VA) 298.15                 +GHSERNI+2092;           3000 N 91Din !
+ PARAMETER  G(LIQUID,NI) 298.15                     +GLIQNI;                 3000 N 91Din !
+$
+ PARAMETER  G(NI3TA,NI:NI) 298.15                   +4*GHSERNI+14000; 6000.00            N 09Zho !
+ PARAMETER  G(NI2TA_C11B,NI:NI) 298.15              +3*GHSERNI+23730; 6000.00            N 09Zho !
+ PARAMETER  G(NITA2_C16,NI:NI) 298.15               +3*GHSERNI+80310; 6000.00            N 09Zho !
+$
+ FUNCTION GHSERNI   298.15  -5179.159+117.854*T-22.096*T*LN(T)-0.0048407*T**2;
+      1728.00  Y  -27840.62+279.134977*T-43.1*T*LN(T)+1.12754E+31*T**(-9);
+      3000.00  N !
+ FUNCTION GLIQNI    298.15  +16414.686-9.397*T+GHSERNI-3.82318E-21*T**7;
+      1728.00  Y  -9549.817+268.597977*T-43.1*T*LN(T);
+      3000.00  N !
+ FUNCTION GBCCNI    298.15  +GHSERNI+8715.084-3.556*T;                 6000 N !
+$ ------------------------------------------------------------------------------
+$ Ta
+$
+ PARAMETER  G(BCC_A2,TA:VA) 298.15                  +GHSERTA; 6000.00                    N 91Din !
+ PARAMETER  G(FCC_A1,TA:VA) 298.15                  +GHSERTA+16000+1.7*T; 6000.00        N 91Din !
+ PARAMETER  G(HCP_A3,TA:VA) 298.15                  +GHSERTA+12000+2.4*T; 6000.00        N 91Din !
+ PARAMETER  G(LIQUID,TA) 298.15                     +GLIQTA; 6000.00                     N 91Din !
+$
+ PARAMETER  G(NI3TA,TA:TA) 298.15                   +4*GHSERTA+117280; 6000.00           N 09Zho !
+ PARAMETER  G(NI2TA_C11B,TA:TA) 298.15              +3*GHSERTA+31470; 6000.00            N 09Zho !
+ PARAMETER  G(NITA_D85,TA:TA:TA:TA) 298.15          +13*GHSERTA+139230; 6000.00          N 15Raj !
+ PARAMETER  G(NITA2_C16,TA:TA) 298.15               +3*GHSERTA+152640; 6000.00           N 09Zho !
+$
+ FUNCTION GHSERTA   298.15  -7285.889+119.139857*T-23.7592624*T*LN(T)
+       -0.002623033*T**2+1.70109E-07*T**3-3293*T**(-1);
+      1300.00  Y  -22389.955+243.88676*T-41.137088*T*LN(T)
+       +0.006167572*T**2-6.55136E-07*T**3+2429586*T**(-1);
+      2500.00  Y  +229382.886-722.59722*T+78.5244752*T*LN(T)
+       -0.017983376*T**2+1.95033E-07*T**3-93813648*T**(-1);
+      3290.00  Y  -1042384.01+2985.49125*T-362.159132*T*LN(T)
+       +0.043117795*T**2-1.055148E-06*T**3+5.54714342E+08*T**(-1);
+      6000.00  N !
+ FUNCTION GLIQTA    298.15  +29160.975-7.578729*T+GHSERTA;
+      1000.00  Y  +43884.339-61.981795*T+0.0279523*T*LN(T)
+       -0.012330066*T**2+6.14599E-07*T**3-3523338*T**(-1);
+      3290.00  Y  -6314.543+258.110873*T-41.84*T*LN(T);
+      6000.00  N !
+ FUNCTION GFCCTA    298.15  +GHSERTA+16000+1.7*T;                      6000 N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ B. Yang, C. Guo, C. Li, Z. Du, J. Phase Equilib. Diffus., 41, 500-21(2020).
+$
+$ Checked against paper. Checked at 6000 K.
+$
+$ Slightly modified from 18Zho to be compatible with Fe-Ta from 15Raj.
+$
+ PARAMETER  L(LIQUID,NI,TA;0) 298.15                -122333.9+17.502*T; 6000.00          N 18Zho !
+ PARAMETER  L(LIQUID,NI,TA;1) 298.15                -38039.1; 6000.00                    N 18Zho !
+$
+ PARAMETER  L(FCC_A1,NI,TA:VA;0) 298.15             -55757.1-18.023*T; 6000.00           N 18Zho !
+ PARAMETER  L(FCC_A1,NI,TA:VA;1) 298.15             -25125.9-12.112*T; 6000.00           N 18Zho !
+ PARAMETER  TC(FCC_A1,NI,TA:VA;0) 298.15            -3820.74; 6000.00                    N 09Zho !
+$
+ PARAMETER  L(BCC_A2,NI,TA:VA;0) 298.15             -43615.9-2.113*T; 6000.00            N 18Zho !
+ PARAMETER  L(BCC_A2,NI,TA:VA;1) 298.15             -32471; 6000.00                      N 09Zho !
+$
+ PARAMETER  G(NI3TA,NI:TA) 298.15                   +3*GHSERNI+GHSERTA
+             -106340+1.692*T; 6000.00                                        N 18Zho !
+ PARAMETER  G(NI3TA,TA:NI) 298.15                   +3*GHSERTA+GHSERNI
+             +50160; 6000.00                                                 N 09Zho !
+ PARAMETER  L(NI3TA,NI,TA:TA;0) 298.15              -122373.6+40.516*T; 6000.00          N 18Zho !
+ PARAMETER  L(NI3TA,NI:NI,TA;0) 298.15              +20397.6-9.886*T; 6000.00            N 18Zho !
+$
+ PARAMETER  G(NI2TA_C11B,NI:TA) 298.15              +2*GHSERNI+GHSERTA
+             -101126.1+13.029*T; 6000.00                                     N 20Yan !
+ PARAMETER  G(NI2TA_C11B,TA:NI) 298.15              +2*GHSERTA+GHSERNI
+             +15000; 6000.00                                                 N 09Zho !
+ PARAMETER  L(NI2TA_C11B,NI,TA:TA;0) 298.15         -14201.8; 6000.00                    N 20Yan !
+ PARAMETER  L(NI2TA_C11B,NI:NI,TA;0) 298.15         +11975.8-20.003*T; 6000.00           N 18Zho !
+$
+ PARAMETER  G(NITA_D85,NI:TA:NI:NI) 298.15          +7*GHSERNI+2*GBCCNI+4*GHSERTA
+             -167960; 6000.00                                                N 09Zho !
+$PAR  G(NITA_D85,NI:TA:NI:TA) 298.15          +GHSERNI+2*GBCCNI+4*GHSERTA
+$            +6*GFCCTA; 6000.00                                              N Lin !
+ PARAMETER  G(NITA_D85,NI:TA:NI:TA) 298.15          +ZERO; 6000.00                       N 09Zho !
+ PARAMETER  G(NITA_D85,NI:TA:TA:NI) 298.15          +7*GHSERNI+6*GHSERTA
+             -298870; 6000.00                                                N 09Zho !
+$PAR  G(NITA_D85,NI:TA:TA:TA) 298.15          +GHSERNI+6*GHSERTA
+$            +6*GFCCTA; 6000.00                                              N Lin !
+ PARAMETER  G(NITA_D85,NI:TA:TA:TA) 298.15          +ZERO; 6000.00                       N 09Zho !
+ PARAMETER  G(NITA_D85,TA:TA:NI:NI) 298.15          +6*GHSERNI+2*GBCCNI+4*GHSERTA
+             +GFCCTA-149240; 6000.00                                         N 09Zho !
+$PAR  G(NITA_D85,TA:TA:NI:TA) 298.15          +2*GBCCNI+4*GHSERTA
+$            +7*GFCCTA; 6000.00                                              N Lin !
+ PARAMETER  G(NITA_D85,TA:TA:NI:TA) 298.15          +ZERO; 6000.00                       N 09Zho !
+ PARAMETER  G(NITA_D85,TA:TA:TA:NI) 298.15          +6*GHSERNI+6*GHSERTA+GFCCTA
+             -358900.9+13.4325*T; 6000.00                                    N 20Yan !
+ PARAMETER  L(NITA_D85,TA:TA:NI,TA:NI;0) 298.15     -280513.5+95.532*T; 6000.00          N 20Yan !
+ PARAMETER  L(NITA_D85,TA:TA:TA:NI,TA;0) 298.15     -122141.7+60.7291*T; 6000.00         N 20Yan !
+$
+ PARAMETER  G(NITA2_C16,NI:TA) 298.15               +GHSERNI+2*GHSERTA
+             -65420.3+6.246*T; 6000.00                                       N 18Zho !
+ PARAMETER  G(NITA2_C16,TA:NI) 298.15               +GHSERTA+2*GHSERNI
+             +132420; 6000.00                                                N 09Zho !
+ PARAMETER  L(NITA2_C16,NI,TA:TA;0) 298.15          -140991.2-19.629*T; 6000.00          N 18Zho !
+ PARAMETER  L(NITA2_C16,NI:NI,TA;0) 298.15          -180694.8+26.446*T; 6000.00          N 18Zho !
+$
+$ Metastable
+$
+ PARAMETER  L(HCP_A3,NI,TA:VA;0) 298.15             -55757.1-18.023*T; 6000.00           N Same !
+ PARAMETER  L(HCP_A3,NI,TA:VA;1) 298.15             -25125.9-12.112*T; 6000.00           N Same !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  NI-TA(TDB -* +LIQUID +FCC_A1 +BCC_A2 +NI2TA_C11B +NI3TA
+  +NITA_D85 +NITA2_C16 ;P3 TMM:300/3500 STP:.05/1200) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  Same   'Same or similar interaction as in the corresponding stable phase'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  99Gho  'G. Ghosh, Metall. Mater. Trans. A, 30A, 1481-94(1999),
+          SGTE unary database V.5.0, 2009; Ni'
+  09Zho  'S.H. Zhou, Y. Wang, L.-Q. Chen, Z.-K. Liu, R.E. Napolitano,
+          Calphad, 33, 631-41(2009); Ni-Ta'
+  15Raj  'V.B. Rajkumar, K.C. Hari Kumar, Calphad, 48, 157-65(2015); Fe-Ta'
+  18Zho  'C. Zhou, C. Guo, C. Li, Z. Du,
+          Thermochim. Acta, 666, 135-47(2018); Ni-Ta'
+  20Yan  'B. Yang, C. Guo, C. Li, Z. Du,
+          J. Phase Equilib. Diffus., 41, 500-21(2020); Ni-Ta'
+!

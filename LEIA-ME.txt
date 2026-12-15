@@ -1,0 +1,38 @@
+PCGUI  |  Windows de 64 bits  |  Banco z30  |  15/12/2026
+
+COMO ABRIR
+
+1. Extraia a pasta Producao inteira para um local onde você possa gravar
+   arquivos. Prefira um caminho curto, por exemplo C:\PCGUI\Producao.
+2. Abra "Abrir PCGUI.bat" com dois cliques. Aguarde o carregamento inicial.
+   Python, bibliotecas, pycalphad e OpenCalphad acompanham a pasta.
+3. O banco multicomponente z30 abre por padrão. Em System Definer, selecione
+   os elementos e confira as fases antes de calcular.
+
+COMO USAR UM BINÁRIO
+
+Em System Definer, use Browse... e abra Bancos\SGTE. Escolha a pasta do
+par, selecione uma avaliação .tdb e clique em Load. Outra opção é arrastar
+o arquivo .tdb sobre "Abrir PCGUI.bat". Os nomes distinguem as avaliações.
+Preserve a estrutura das pastas para manter as exclusões de fases do SGTE.
+
+Para os arquivos de "Bancos\Preferir pycalphad.txt", selecione pycalphad
+na calculadora de equilíbrio. A interface mostra um aviso nesses casos.
+Alguns recursos específicos do OpenCalphad, como mapas em base mássica,
+podem não estar disponíveis com esse motor.
+
+Em Help > TDB quality panel, consulte a validação do banco z30. O painel
+é exclusivo do banco multicomponente. Um cálculo de teste por arquivo
+verifica o funcionamento em um ponto, sem validar todo o diagrama.
+
+CONTEÚDO E ORIGEM
+
+O banco z30 reúne Al, Co, Cr, Fe, Mn, Mo, Nb, Ni, Ta, Ti, V, W e Zr.
+Os 438 arquivos binários abrangem os 78 pares. São cópias preparadas
+para leitura no PCGUI a partir de SGTE-Binary, de B. Hallstedt,
+Calphad 89 (2025), 102833, suplemento mmc3. Os créditos de cada avaliação
+estão nos arquivos. Consulte também os termos das fontes antes de redistribuir.
+
+Guarde seus projetos fora da pasta Producao. Se mudar a pasta de lugar
+depois de salvar um projeto, selecione o banco novamente em Browse...
+Mantenha Aplicativo e Bancos ao lado de Abrir PCGUI.bat.

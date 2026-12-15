@@ -1,0 +1,230 @@
+$ Copy of AlTi-92Kat.tdb prepared by pcgui (pycalphad + OpenCalphad).
+$  - 58 abbreviated keyword(s) written in full
+$  - gas constant R written as 8.3145 in 1 function(s)/parameter(s)
+$
+$
+$ Database for Al-Ti from U.R. Kattner et al. 1992
+$
+$ U.R. Kattner, J.-C. Lin, Y.A. Chang, Metall. Trans. A, 23A, 2081-90(1992).
+$
+$ Dataset created 2016.03.15 by Bengt Hallstedt.
+$ 2020.12.22: Modified for use with GES6.
+$
+$ ALTI_L10 becomes stable again above 4365 K and x(Ti)=0.69, covering an
+$ inverted miscibility gap in the liquid.
+$
+$ 92Kat used pre-SGTE lattice stabilities. In particular the extrapolation
+$ of hcp-Ti above its stability range seems different. This influences the
+$ hcp phase field, which becomes a bit wider at high temperature at the
+$ expense of the bcc field. Most other equilibria are accurately reproduced.
+$
+$ ------------------------------------------------------------------------------
+ TEMPERATURE_LIMITS 298.15 6000.00 !
+$
+$ELEMENT NAME  REF. STATE               ATOMIC MASS H298-H0    S298    !
+$
+ ELEMENT VA   VACUUM                      0.0          0.0      0.0    ! 
+ ELEMENT AL   FCC_A1                     26.98154   4540.      28.30   ! 
+ ELEMENT TI   HCP_A3                     47.88      4824.      30.72   ! 
+$ ------------------------------------------------------------------------------
+$ Phase definitions
+$
+ PHASE LIQUID:L % 1 1 !
+ CONSTITUENT LIQUID:L : AL,TI : !
+$
+$ Fcc (cF4, Fm-3m) and MeX (cF8, Fm-3m)
+$
+ PHASE FCC_A1 %A 2 1 1 !
+ CONSTITUENT FCC_A1 : AL%,TI : VA : !
+$
+$ Bcc (cI2, Im-3m)
+$
+ PHASE BCC_A2 %B 2 1 3 !
+ CONSTITUENT BCC_A2 : AL,TI% : VA : !
+$
+$ Hcp (hP2, P6_3/mmc) and Me2X (NiAs-type, hP4, P6_3/mmc, B8_1)
+$
+ PHASE HCP_A3 %A 2 1 0.5 !
+ CONSTITUENT HCP_A3 : AL,TI% : VA : !
+$
+$ Prototype Al3Ti (tI8, I4/mmm)
+$
+ PHASE AL3TI_D022 % 2 3 1 !
+ CONSTITUENT AL3TI_D022 : AL%,TI : AL,TI% : !
+$
+$ Prototype Al5Ti2 (tP28, P4/mmm), zeta
+$
+ PHASE AL5TI2 % 2 5 2 !
+ CONSTITUENT AL5TI2 : AL : TI : !
+$
+$ Prototype Ga2Hf (tI24, I4_1/amd)
+$
+ PHASE AL2TI % 2 2 1 !
+ CONSTITUENT AL2TI : AL : TI : !
+$
+$ Prototype AuCu (tP4, P4/mmm)
+$
+ PHASE ALTI_L10 % 2 1 1 !
+ CONSTITUENT ALTI_L10 : AL%,TI : AL,TI% : !
+$
+$ Prototype CdMg3 (hP8, P6_3/mmc)
+$
+ PHASE ALTI3_D019 % 2 1 3 !
+ CONSTITUENT ALTI3_D019 : AL%,TI : AL,TI% : !
+$ ------------------------------------------------------------------------------
+$ Defaults
+$
+ DEFINE_SYSTEM_DEFAULT ELEMENT 2 !
+ DEFAULT_COMMAND DEFINE_SYSTEM_ELEMENT VA !
+ TYPE_DEFINITION % SEQ * !
+ TYPE_DEFINITION A GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -3 0.28 !
+ TYPE_DEFINITION B GES AMEND_PHASE_DESCRIPTION @ MAGNETIC -1 0.4 !
+$ pcgui: unused B2_BCC/A2_BCC definition disabled (both phases absent).
+ FUNCTION ZERO      298.15  0;                                         6000 N !
+ FUNCTION UN_ASS    298.15  0;                                         6000 N !
+ FUNCTION 8.3145         298.15  +8.31451;                                  6000 N !
+$ ------------------------------------------------------------------------------
+$ Element data
+$ ------------------------------------------------------------------------------
+$ Al
+$
+$ BCT_A5 and DIAMOND_A4 added in unary 3.0
+$
+ PARAMETER  G(FCC_A1,AL:VA) 298.15                  +GHSERAL;                2900 N 91Din !
+ PARAMETER  G(BCC_A2,AL:VA) 298.15                  +GHSERAL+10083-4.813*T;  2900 N 91Din !
+ PARAMETER  G(HCP_A3,AL:VA) 298.15                  +GHSERAL+5481-1.8*T;     2900 N 91Din !
+$PAR  G(CBCC_A12,AL:VA) 298.15                +GHSERAL
+$            +10083.4-4.813*T;                                   2900 N 91Din !
+$PAR  G(CUB_A13,AL:VA) 298.15                 +GHSERAL
+$            +10920.44-4.8116*T;                                 2900 N 91Din !
+$PAR  G(BCT_A5,AL) 298.15                     +GHSERAL+10083-4.813*T;  2900 N SGCOST !
+$PAR  G(DIAMOND_A4,AL) 298.15                 +GHSERAL+30*T;           2900 N SGCOST !
+ PARAMETER  G(LIQUID,AL) 298.15                     +GLIQAL;                 2900 N 91Din !
+$
+ PARAMETER  G(AL3TI_D022,AL:AL) 298.15              +4*GHSERAL+10; 6000.00               N 92Kat !
+ PARAMETER  G(ALTI3_D019,AL:AL) 298.15              +4*GHCPAL; 6000.00                   N 92Kat !
+ PARAMETER  G(ALTI_L10,AL:AL) 298.15                +2*GHSERAL+10; 6000.00               N 92Kat !
+$
+ FUNCTION GHSERAL   298.15  -7976.15+137.093038*T-24.3671976*T*LN(T)
+       -0.001884662*T**2-8.77664E-07*T**3+74092*T**(-1);
+       700.00  Y  -11276.24+223.048446*T-38.5844296*T*LN(T)
+       +0.018531982*T**2 -5.764227E-06*T**3+74092*T**(-1);
+       933.47  Y  -11278.361+188.684136*T-31.748192*T*LN(T)
+       -1.230622E+28*T**(-9);
+      2900.00  N !
+ FUNCTION GLIQAL    298.15  +11005.045-11.84185*T+GHSERAL+7.9337E-20*T**7;
+       933.47  Y  -795.991+177.430209*T-31.748192*T*LN(T);
+      2900.00  N !
+ FUNCTION GBCCAL    298.15  +GHSERAL+10083-4.813*T;                    2900 N !
+ FUNCTION GHCPAL    298.15  +GHSERAL+5481-1.8*T;                       2900 N !
+$ ------------------------------------------------------------------------------
+$ Ti
+$
+$ BCT_A5 added in unary 3.0
+$
+ PARAMETER  G(HCP_A3,TI:VA) 298.15                  +GHSERTI;                4000 N 91Din !
+ PARAMETER  G(BCC_A2,TI:VA) 298.15                  +GBCCTI;                 4000 N 91Din !
+ PARAMETER  G(FCC_A1,TI:VA) 298.15                  +GHSERTI+6000-0.1*T;     4000 N 91Din !
+$PAR  G(CBCC_A12,TI:VA) 298.15                +GHSERTI+4602.2;         4000 N 91Din !
+$PAR  G(CUB_A13,TI:VA) 298.15                 +GHSERTI+7531.2;         4000 N 91Din !
+$PAR  G(DIAMOND_A4,TI) 298.15                 +GHSERTI+25000;          4000 N 91Din !
+$PAR  G(BCT_A5,TI) 298.15                     +GHSERTI+4602.2;         3000 N SGCOST !
+ PARAMETER  G(LIQUID,TI) 298.15                     +GLIQTI;                 4000 N 91Din !
+$
+ PARAMETER  G(AL3TI_D022,TI:TI) 298.15              +4*GFCCTI; 6000.00                   N 92Kat !
+ PARAMETER  G(ALTI3_D019,TI:TI) 298.15              +4*GHSERTI+10; 6000.00               N 92Kat !
+ PARAMETER  G(ALTI_L10,TI:TI) 298.15                +2*GFCCTI; 6000.00                   N 92Kat !
+$
+ FUNCTION GHSERTI   298.15  -8059.921+133.615208*T-23.9933*T*LN(T)
+       -0.004777975*T**2+1.06716E-07*T**3+72636*T**(-1);
+       900.00  Y  -7811.815+132.988068*T-23.9887*T*LN(T)
+       -0.0042033*T**2-9.0876E-08*T**3+42680*T**(-1);
+      1155.00  Y  +908.837+66.976538*T-14.9466*T*LN(T)
+       -0.0081465*T**2+2.02715E-07*T**3-1477660*T**(-1);
+      1941.00  Y  -124526.786+638.806871*T-87.2182461*T*LN(T)
+       +0.008204849*T**2-3.04747E-07*T**3+36699805*T**(-1);
+      4000.00  N !
+ FUNCTION GBCCTI    298.15  -1272.064+134.71418*T-25.5768*T*LN(T)
+       -6.63845E-04*T**2-2.78803E-07*T**3+7208*T**(-1);
+      1155.00  Y  +6667.385+105.366379*T-22.3771*T*LN(T)
+       +0.00121707*T**2-8.4534E-07*T**3-2002750*T**(-1);
+      1941.00  Y  +26483.26-182.426471*T+19.0900905*T*LN(T)
+       -0.02200832*T**2+1.228863E-06*T**3+1400501*T**(-1);
+      4000.00  N !
+ FUNCTION GLIQTI    298.15  +12194.415-6.980938*T+GHSERTI;
+      1300.00  Y  +369519.198-2554.0225*T+342.059267*T*LN(T)
+       -0.163409355*T**2+1.2457117E-05*T**3-67034516*T**(-1);
+      1941.00  Y  -19887.066+298.7367*T-46.29*T*LN(T);
+      4000.00  N !
+ FUNCTION GFCCTI    298.15  +GHSERTI+6000-0.1*T;                       4000 N !
+$ ------------------------------------------------------------------------------
+$ Binary system
+$
+$ U.R. Kattner, J.-C. Lin, Y.A. Chang, Metall. Trans. A, 23A, 2081-90(1992).
+$
+$ Checked against paper. Checked at 6000 K.
+$
+$ ALTI_L10 becomes stable again above 4365 K and x(Ti)=0.69, covering an
+$ inverted miscibility gap in the liquid.
+$
+$ 92Kat used pre-SGTE lattice stabilities. In particular the extrapolation
+$ of hcp-Ti above its stability range seems different. This influences the
+$ hcp phase field, which becomes a bit wider at high temperature at the
+$ expense of the bcc field. Most other equilibria are accurately reproduced.
+$
+ PARAMETER  L(LIQUID,AL,TI;0) 298.15                -112570+41.11378*T; 6000.00          N 92Kat !
+ PARAMETER  L(LIQUID,AL,TI;1) 298.15                +7950.8; 6000.00                     N 92Kat !
+$
+ PARAMETER  L(FCC_A1,AL,TI:VA;0) 298.15             -124270+43.8967*T; 6000.00           N 92Kat !
+ PARAMETER  L(BCC_A2,AL,TI:VA;0) 298.15             -129396.7+40.0631*T; 6000.00         N 92Kat !
+$
+ PARAMETER  L(HCP_A3,AL,TI:VA;0) 298.15             -123789+33.209*T; 6000.00            N 92Kat !
+ PARAMETER  L(HCP_A3,AL,TI:VA;1) 298.15             +16034.9-12.1827*T; 6000.00          N 92Kat !
+$
+ PARAMETER  G(AL3TI_D022,AL:TI) 298.15              +3*GHSERAL+GFCCTI
+             -161398.4+41.4612*T; 6000.00                                    N 92Kat !
+ PARAMETER  G(AL3TI_D022,TI:AL) 298.15              +3*GFCCTI+GHSERAL
+             +161398.4-41.4612*T; 6000.00                                    N 92Kat !
+ PARAMETER  L(AL3TI_D022,AL,TI:AL;0) 298.15         -247398+146.1348*T; 6000.00          N 92Kat !
+ PARAMETER  L(AL3TI_D022,AL,TI:TI;0) 298.15         -247398+146.1348*T; 6000.00          N 92Kat !
+ PARAMETER  L(AL3TI_D022,AL:AL,TI;0) 298.15         +50000; 6000.00                      N 92Kat !
+ PARAMETER  L(AL3TI_D022,TI:AL,TI;0) 298.15         +50000; 6000.00                      N 92Kat !
+$
+ PARAMETER  G(AL5TI2,AL:TI) 298.15                  +5*GHSERAL+2*GFCCTI
+             -283467.8+66.70748*T; 6000.00                                   N 92Kat !
+ PARAMETER  G(AL2TI,AL:TI) 298.15                   +2*GHSERAL+GFCCTI
+             -131575.2+33.0624*T; 6000.00                                    N 92Kat !
+$
+ PARAMETER  G(ALTI_L10,AL:TI) 298.15                +GHSERAL+GFCCTI
+             -74890.2+33.5876*T; 6000.00                                     N 92Kat !
+ PARAMETER  G(ALTI_L10,TI:AL) 298.15                +GFCCTI+GHSERAL
+             +74890.2-33.5876*T; 6000.00                                     N 92Kat !
+ PARAMETER  L(ALTI_L10,AL,TI:AL;0) 298.15           -56623.2+21.7034*T; 6000.00          N 92Kat !
+ PARAMETER  L(ALTI_L10,AL,TI:TI;0) 298.15           -56623.2+21.7034*T; 6000.00          N 92Kat !
+ PARAMETER  L(ALTI_L10,AL:AL,TI;0) 298.15           -126980.2+15.5856*T; 6000.00         N 92Kat !
+ PARAMETER  L(ALTI_L10,TI:AL,TI;0) 298.15           -126980.2+15.5856*T; 6000.00         N 92Kat !
+ PARAMETER  L(ALTI_L10,AL:AL,TI;1) 298.15           +78976.8; 6000.00                    N 92Kat !
+ PARAMETER  L(ALTI_L10,TI:AL,TI;1) 298.15           +78976.8; 6000.00                    N 92Kat !
+$
+ PARAMETER  G(ALTI3_D019,AL:TI) 298.15              +GHCPAL+3*GHSERTI
+             -118534.4+26.83204*T; 6000.00                                   N 92Kat !
+ PARAMETER  G(ALTI3_D019,TI:AL) 298.15              +GHSERTI+3*GHCPAL
+             +118534.4-26.83204*T; 6000.00                                   N 92Kat !
+ PARAMETER  L(ALTI3_D019,AL:AL,TI;0) 298.15         -285111.6+101.88*T; 6000.00          N 92Kat !
+ PARAMETER  L(ALTI3_D019,TI:AL,TI;0) 298.15         -285111.6+101.88*T; 6000.00          N 92Kat !
+$ ------------------------------------------------------------------------------
+$
+ ASSESSED_SYSTEMS
+  AL-TI(TDB -* +LIQ +AL5TI2 +AL2TI +AL3TI_D022 +ALTI3_D019
+  +ALTI_L10 +BCC_A2 +FCC_A1 +HCP_A3 ;P3 TMM:300/2500 STP:.4/1800) !
+$
+$
+ LIST_OF_REFERENCES
+ NUMBER  SOURCE
+  Null   'Unknown source'
+  REFLAV 'Laves phase convention: G(LAVES,X:X)=+3*GHSERXX+15000'
+  SGCOST 'COST 507 database, SGTE unary database V.3.0, 1996; Al, B, Nd, Ti, Zn'
+  91Din  'A.T. Dinsdale, Calphad, 15, 317-425(1991).'
+  92Kat  'U.R. Kattner, J.-C. Lin, Y.A. Chang,
+          Metall. Trans. A, 23A, 2081-90(1992); Al-Ti'
+!
